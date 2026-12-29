@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hossam Adel — Full Stack .NET Developer</title>
+<meta name="claude:search" content="A bilingual English and Arabic personal portfolio website for a full stack .NET developer. Visitors move through home, about, skills, projects, education, training, journey, services, CV and contact sections from a collapsible sidebar, with a cinematic poem transition between sections. Dark navy design with cyan neon and purple light, plus a light theme.">
+<meta name="description" content="Hossam Adel — Computer Science student and aspiring Full Stack .NET Developer from Fayoum, Egypt. C#, ASP.NET Core, Entity Framework Core, SQL Server and responsive frontend development.">
+<meta name="author" content="Hossam Adel">
+<meta name="theme-color" content="#060b1a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hossam Adel — Full Stack .NET Developer">
+<meta property="og:description" content="Portfolio of Hossam Adel: projects, skills, training and CV.">
+<meta property="og:image" content="assets/images/hero-banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23060b1a'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='%2356e0ff'%3EHA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600&family=Sora:wght@500;600;700;800&display=swap">
+<style>
+/* ===== style.css ===== */
+/* =========================================================
+   VOICE   premium, calm, futuristic — a developer's night sky
+   IDEA    an observatory console: deep navy, neon instruments
+   PICTURE glowing portrait ring orbited by tech chips
+   COLOUR  navy/black ground, cyan + blue light, purple aura, thin gold
+   TYPE    Sora (display) + Inter (text); Cairo for Arabic UI; Amiri poem
+   LAYOUT  fixed sidebar + one section "page" at a time
+   ========================================================= */
+
+:root {
+  --sbw: 272px;
+  --sbw-c: 84px;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Sora', 'Inter', system-ui, sans-serif;
+  --arabic: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+
+  /* dark (default) */
+  --bg: #060b1a;
+  --bg2: #0a1330;
+  --ink: #e9eefc;
+  --muted: #9ba8c8;
+  --line: rgba(110, 160, 255, .16);
+  --glass: rgba(14, 24, 54, .58);
+  --glass-hi: rgba(24, 38, 80, .7);
+  --cyan: #3fe0ff;
+  --blue: #4f8bff;
+  --purple: #8b5cf6;
+  --gold: #e0bd72;
+  --on-accent: #041021;
+  --shadow: 0 20px 50px -20px rgba(0, 0, 0, .7);
+  --glow: 0 0 0 1px rgba(63, 224, 255, .25), 0 0 28px -6px rgba(63, 224, 255, .45);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #f3f6fc;
+  --bg2: #ffffff;
+  --ink: #0c1530;
+  --muted: #4d5a78;
+  --line: rgba(20, 40, 100, .12);
+  --glass: rgba(255, 255, 255, .78);
+  --glass-hi: rgba(255, 255, 255, .95);
+  --cyan: #0a8fb0;
+  --blue: #2563eb;
+  --purple: #7c3aed;
+  --gold: #a77a1c;
+  --on-accent: #ffffff;
+  --shadow: 0 18px 40px -22px rgba(20, 40, 100, .35);
+  --glow: 0 0 0 1px rgba(37, 99, 235, .25), 0 10px 30px -12px rgba(37, 99, 235, .35);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font: 16px/1.65 var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  overflow-x: clip;
+  min-height: 100vh;
+}
+:lang(ar) body, html[lang="ar"] body { font-family: var(--arabic); }
+img, svg { display: block; max-width: 100%; }
+svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+html[lang="ar"] h1, html[lang="ar"] h2, html[lang="ar"] h3 { font-family: var(--arabic); letter-spacing: 0; line-height: 1.35; }
+p { margin: 0 0 1em; }
+ul { margin: 0; padding: 0; list-style: none; }
+body.lock { overflow: hidden; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 8px; }
+.skip-link { position: fixed; inset-inline-start: 12px; top: -60px; z-index: 300; padding: 10px 16px; background: var(--cyan); color: var(--on-accent); border-radius: 10px; font-weight: 600; }
+.skip-link:focus { top: 12px; }
+.theme-anim, .theme-anim * { transition: background-color .4s, color .4s, border-color .4s, box-shadow .4s !important; }
+
+/* ---------- Background ---------- */
+.sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.aura {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(700px 500px at 85% 10%, rgba(139, 92, 246, .22), transparent 65%),
+    radial-gradient(700px 600px at 10% 90%, rgba(63, 224, 255, .12), transparent 60%),
+    radial-gradient(900px 700px at 50% 50%, rgba(79, 139, 255, .06), transparent 70%),
+    linear-gradient(180deg, var(--bg), var(--bg2));
+}
+:root[data-theme="light"] .aura {
+  background:
+    radial-gradient(700px 500px at 85% 10%, rgba(124, 58, 237, .08), transparent 65%),
+    radial-gradient(700px 600px at 10% 90%, rgba(10, 143, 176, .08), transparent 60%),
+    linear-gradient(180deg, #f6f8fd, #eef2fa);
+}
+
+/* ---------- Glass & shared bits ---------- */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.grad { background: linear-gradient(90deg, var(--cyan), var(--blue) 45%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--display); font-weight: 800; color: var(--cyan); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  min-height: 46px; padding: 10px 20px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; line-height: 1.2; white-space: nowrap;
+  border: 1px solid var(--line); transition: transform .25s var(--ease), box-shadow .25s, background .25s, border-color .25s;
+}
+.btn svg { width: 18px; height: 18px; }
+.btn--primary { background: linear-gradient(120deg, var(--cyan), var(--blue)); color: var(--on-accent); border-color: transparent; box-shadow: 0 10px 30px -10px rgba(63, 224, 255, .6); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(63, 224, 255, .85); }
+.btn--ghost { background: var(--glass); color: var(--ink); }
+.btn--ghost:hover { border-color: var(--cyan); box-shadow: var(--glow); transform: translateY(-2px); }
+.btn--sm { min-height: 40px; padding: 8px 14px; font-size: 14px; }
+html[dir="rtl"] .flip { transform: scaleX(-1); }
+.flip-back { transform: scaleX(-1); }
+html[dir="rtl"] .flip-back { transform: none; }
+
+.icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--glass); }
+.icon-btn:hover { border-color: var(--cyan); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li {
+  padding: 6px 12px; border-radius: 999px; font-size: 13.5px; line-height: 1.3;
+  background: rgba(79, 139, 255, .1); border: 1px solid var(--line); color: var(--ink);
+}
+.chips--sm li { font-size: 12.5px; padding: 4px 10px; }
+.tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--cyan); background: rgba(63, 224, 255, .1); border: 1px solid rgba(63, 224, 255, .28); }
+.tag--live { color: var(--gold); background: rgba(224, 189, 114, .1); border-color: rgba(224, 189, 114, .35); }
+
+/* ---------- Mobile top bar ---------- */
+.topbar { display: none; }
+.scrim { display: none; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  position: fixed; inset-block: 0; inset-inline-start: 0; z-index: 50;
+  width: var(--sbw); padding: 22px 16px 18px;
+  display: flex; flex-direction: column; gap: 18px;
+  background: linear-gradient(180deg, rgba(8, 14, 34, .86), rgba(6, 11, 26, .92));
+  border-inline-end: 1px solid var(--line);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  transition: width .35s var(--ease), transform .35s var(--ease);
+}
+:root[data-theme="light"] .sidebar { background: rgba(255, 255, 255, .86); }
+.sidebar__close { display: none; }
+.sidebar__collapse {
+  position: absolute; top: 28px; inset-inline-end: -14px; width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg2); border: 1px solid var(--line); color: var(--cyan); z-index: 2;
+}
+.sidebar__collapse svg { width: 16px; height: 16px; transition: transform .3s; }
+html[dir="rtl"] .sidebar__collapse svg { transform: scaleX(-1); }
+.sb-collapsed .sidebar__collapse svg { transform: scaleX(-1); }
+html[dir="rtl"].sb-collapsed .sidebar__collapse svg, html[dir="rtl"] .sb-collapsed .sidebar__collapse svg { transform: none; }
+
+.profile { display: flex; align-items: center; gap: 12px; padding: 4px 4px 14px; border-bottom: 1px solid var(--line); }
+.profile__text { display: flex; flex-direction: column; line-height: 1.3; overflow: hidden; }
+.profile__text strong { font-family: var(--display); font-size: 16px; white-space: nowrap; }
+.profile__text span { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+
+.avatar { position: relative; border-radius: 50%; flex: none; }
+.avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.avatar--sm { width: 52px; height: 52px; padding: 2px; background: conic-gradient(from 0deg, var(--cyan), var(--purple), var(--gold), var(--cyan)); }
+
+.nav { flex: 1; overflow-y: auto; overflow-x: hidden; margin-inline: -4px; padding-inline: 4px; scrollbar-width: thin; }
+.nav ul { display: grid; gap: 3px; }
+.nav a {
+  position: relative; display: flex; align-items: center; gap: 13px;
+  min-height: 44px; padding: 9px 12px; border-radius: 12px; color: var(--muted); font-weight: 500; font-size: 15px;
+  transition: background .25s, color .25s;
+}
+.nav a span { white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: rgba(79, 139, 255, .08); }
+.nav a.is-active { color: var(--ink); background: linear-gradient(90deg, rgba(63, 224, 255, .16), rgba(139, 92, 246, .1)); box-shadow: inset 0 0 0 1px rgba(63, 224, 255, .22); }
+html[dir="rtl"] .nav a.is-active { background: linear-gradient(270deg, rgba(63, 224, 255, .16), rgba(139, 92, 246, .1)); }
+.nav a.is-active svg { color: var(--cyan); filter: drop-shadow(0 0 6px rgba(63, 224, 255, .7)); }
+.nav a.is-active::before { content: ""; position: absolute; inset-inline-start: -4px; top: 10px; bottom: 10px; width: 3px; border-radius: 3px; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+.sidebar__foot { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.socials { display: flex; gap: 8px; }
+.socials a { position: relative; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); transition: color .2s, border-color .2s, box-shadow .2s; }
+.socials a:hover { color: var(--cyan); border-color: var(--cyan); box-shadow: var(--glow); }
+.switches { display: grid; gap: 8px; }
+.switch { position: relative; display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 500; }
+.switch:hover { border-color: var(--cyan); }
+.switch__label { white-space: nowrap; }
+html[lang="en"] .switch[data-action="lang"] .switch__label { font-family: var(--arabic); }
+:root[data-theme="dark"] .ic-moon, :root:not([data-theme="light"]) .ic-moon { display: none; }
+:root[data-theme="light"] .ic-sun { display: none; }
+:root[data-theme="light"] .ic-moon { display: block; }
+
+/* collapsed */
+.sb-collapsed .sidebar { width: var(--sbw-c); }
+.sb-collapsed .profile { justify-content: center; padding-inline: 0; }
+.sb-collapsed .profile__text, .sb-collapsed .nav a span, .sb-collapsed .switch__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sb-collapsed .nav a, .sb-collapsed .switch { justify-content: center; padding-inline: 0; }
+.sb-collapsed .socials { flex-direction: column; align-items: center; }
+.sb-collapsed .nav { overflow: visible; }
+.sb-collapsed [data-tip]:hover::after, .sb-collapsed [data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; inset-inline-start: calc(100% + 14px); top: 50%; transform: translateY(-50%);
+  padding: 6px 12px; border-radius: 8px; background: var(--bg2); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: var(--glow); font-size: 13px; font-weight: 500; white-space: nowrap; z-index: 60; pointer-events: none;
+}
+
+/* ---------- Main & sections ---------- */
+.main { position: relative; z-index: 1; margin-inline-start: var(--sbw); min-height: 100vh; display: flex; flex-direction: column; transition: margin .35s var(--ease); outline: none; }
+.sb-collapsed .main { margin-inline-start: var(--sbw-c); }
+.view { padding: clamp(40px, 6vw, 84px) clamp(18px, 5vw, 72px) 56px; width: 100%; max-width: 1280px; margin-inline: auto; flex: 1; }
+.sec-head { max-width: 760px; margin-bottom: 36px; }
+.kicker { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; color: var(--cyan); margin-bottom: 12px; }
+.kicker::before { content: ""; width: 28px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+html[dir="rtl"] .kicker::before { background: linear-gradient(270deg, var(--gold), transparent); }
+.sec-head h2 { font-size: clamp(30px, 4.2vw, 48px); text-wrap: balance; }
+.sec-sub { color: var(--muted); margin: 14px 0 0; font-size: 17px; }
+.note { color: var(--muted); font-size: 14px; margin-top: 24px; }
+
+/* ---------- Hero ---------- */
+.hero { min-height: 100vh; display: flex; align-items: center; padding-block: 48px; }
+.hero__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(28px, 5vw, 72px); align-items: center; width: 100%; }
+.badge { display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(224, 189, 114, .35); background: rgba(224, 189, 114, .08); color: var(--gold); font-size: 14px; font-weight: 600; margin-bottom: 22px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 4px rgba(52, 211, 153, .2); }
+.hero__name { font-size: clamp(46px, 7.4vw, 92px); font-weight: 800; line-height: 1; letter-spacing: -.03em; text-shadow: 0 0 40px rgba(79, 139, 255, .35); }
+:root[data-theme="light"] .hero__name { text-shadow: none; }
+.hero__role { font-family: var(--display); font-size: clamp(20px, 2.6vw, 30px); font-weight: 700; margin: 14px 0 20px; }
+html[lang="ar"] .hero__role { font-family: var(--arabic); }
+.hero__intro { font-size: clamp(16px, 1.4vw, 18.5px); color: var(--muted); max-width: 60ch; }
+.hero__stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
+.hero__stack li { font-family: var(--display); font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--cyan); background: rgba(63, 224, 255, .06); direction: ltr; }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__social { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin-top: 28px; color: var(--muted); font-size: 14.5px; }
+.hero__social a, .hero__loc { display: inline-flex; align-items: center; gap: 8px; }
+.hero__social a:hover { color: var(--cyan); }
+.hero__social a span { direction: ltr; }
+
+.hero__visual { position: relative; display: grid; place-items: center; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: center; }
+.avatar--lg { width: 74%; aspect-ratio: 1; padding: 6px; }
+.avatar--lg img { position: relative; z-index: 1; border: 4px solid var(--bg); }
+.avatar__ring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from var(--ang, 0deg), var(--cyan), var(--blue), var(--purple), var(--gold), var(--cyan)); box-shadow: 0 0 60px -6px rgba(63, 224, 255, .55), 0 0 120px -20px rgba(139, 92, 246, .6); }
+.avatar--lg::after { content: ""; position: absolute; inset: -14%; border-radius: 50%; border: 1px dashed rgba(63, 224, 255, .25); }
+.orbit { position: absolute; inset: 0; }
+.chip-float {
+  position: absolute; z-index: 2; display: grid; place-items: center; min-width: 54px; height: 54px; padding: 0 12px; border-radius: 16px;
+  font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--ink); direction: ltr;
+  background: var(--glass-hi); border: 1px solid var(--line); box-shadow: var(--glow); backdrop-filter: blur(8px);
+}
+.f1 { top: 4%; inset-inline-start: 10%; color: #b38bff; }
+.f2 { top: 14%; inset-inline-end: 2%; color: var(--cyan); }
+.f3 { bottom: 16%; inset-inline-start: 0; color: var(--gold); }
+.f4 { bottom: 2%; inset-inline-end: 16%; color: var(--blue); }
+.f5 { top: 46%; inset-inline-end: -4%; color: #f7d65a; }
+.f6 { top: 40%; inset-inline-start: -6%; color: var(--cyan); }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; }
+.about__lead { padding: clamp(22px, 3vw, 36px); font-size: 17px; }
+.about__lead p { color: var(--ink); }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px 0 0; padding-top: 22px; border-top: 1px solid var(--line); }
+.facts dt { font-size: 13px; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-weight: 600; font-size: 15px; }
+.about__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mini { padding: 22px; transition: transform .3s var(--ease), box-shadow .3s; }
+.mini:hover { transform: translateY(-4px); box-shadow: var(--glow), var(--shadow); }
+.mini > svg { width: 30px; height: 30px; color: var(--cyan); margin-bottom: 14px; }
+.mini h3 { font-size: 17px; margin-bottom: 8px; }
+.mini p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+/* ---------- Skills ---------- */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+.skillcard { padding: 24px; transition: transform .3s var(--ease), box-shadow .3s; }
+.skillcard:hover { transform: translateY(-4px); box-shadow: var(--glow), var(--shadow); }
+.skillcard header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.skillcard header svg { width: 40px; height: 40px; padding: 9px; border-radius: 12px; color: var(--cyan); background: rgba(63, 224, 255, .1); border: 1px solid rgba(63, 224, 255, .25); }
+.skillcard h3 { font-size: 18px; }
+.exposure { margin-top: 18px; padding: 22px 24px; }
+.exposure h3 { font-size: 16px; margin-bottom: 14px; color: var(--muted); font-weight: 600; }
+.exposure .chips li { background: transparent; color: var(--muted); }
+
+/* ---------- Projects ---------- */
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.filter { min-height: 42px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--glass); color: var(--muted); font-weight: 600; font-size: 14.5px; transition: all .25s; }
+.filter:hover { color: var(--ink); border-color: var(--cyan); }
+.filter.is-active { color: var(--on-accent); background: linear-gradient(120deg, var(--cyan), var(--blue)); border-color: transparent; }
+.projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 22px; }
+.pcard {
+  position: relative; display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
+  background: var(--glass); border: 1px solid var(--line); box-shadow: var(--shadow);
+  transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+}
+.pcard:hover { transform: translateY(-6px); border-color: rgba(63, 224, 255, .45); box-shadow: var(--glow), var(--shadow); }
+.pcard__media { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1430; }
+.pcard__media > img:first-child { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.pcard:hover .pcard__media > img:first-child { transform: scale(1.06); }
+.pcard__icon { position: absolute; bottom: -24px; inset-inline-start: 18px; width: 56px; height: 56px; border-radius: 16px; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); z-index: 1; }
+.pcard__body { display: flex; flex-direction: column; flex: 1; padding: 36px 20px 20px; }
+.pcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.pcard h3 { font-size: 20px; margin-bottom: 8px; }
+.pcard__body > p { color: var(--muted); font-size: 14.5px; }
+.pcard .chips { margin-bottom: 18px; }
+.pcard__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+
+/* ---------- Modal ---------- */
+.modal { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; }
+.modal__scrim { position: absolute; inset: 0; background: rgba(2, 6, 18, .72); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; }
+.modal__panel { position: relative; width: min(980px, 100%); max-height: calc(100vh - 40px); overflow-y: auto; padding: 0 0 26px; background: var(--bg2); opacity: 0; transform: translateY(16px) scale(.98); transition: opacity .25s, transform .3s var(--ease); outline: none; }
+.modal.is-open .modal__scrim, .modal.is-open .modal__panel { opacity: 1; transform: none; }
+.modal__x { position: sticky; top: 14px; float: inline-end; margin: 14px 14px -58px; z-index: 3; }
+.pm__cover { margin: 0; position: relative; }
+.pm__cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.pm__cover figcaption { position: absolute; bottom: 10px; inset-inline-end: 14px; font-size: 12px; padding: 4px 10px; border-radius: 8px; background: rgba(0, 0, 0, .55); color: #dfe6f7; }
+.pm__head { display: flex; align-items: center; gap: 16px; padding: 0 clamp(18px, 3vw, 34px); margin-top: 22px; position: relative; }
+.pm__head > img { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+.pm__head h2 { font-size: clamp(24px, 3vw, 34px); }
+.pm__grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 28px; padding: 26px clamp(18px, 3vw, 34px) 8px; }
+.pm__grid h3 { font-size: 16px; color: var(--cyan); margin: 4px 0 10px; }
+.pm__grid section h3:not(:first-child), .pm__grid aside h3:not(:first-child) { margin-top: 22px; }
+.ticks { display: grid; gap: 8px; }
+.ticks li { position: relative; padding-inline-start: 24px; }
+.ticks li::before { content: ""; position: absolute; inset-inline-start: 2px; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: linear-gradient(135deg, var(--cyan), var(--purple)); transform: rotate(45deg); }
+.pm__links { display: flex; flex-wrap: wrap; gap: 10px; }
+.pm__back { margin: 14px clamp(18px, 3vw, 34px) 0; }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; display: grid; gap: 22px; padding: 0; margin: 0; list-style: none; padding-inline-start: 34px; }
+.timeline::before { content: ""; position: absolute; inset-inline-start: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--cyan), var(--purple), transparent); }
+.tl { position: relative; }
+.tl__dot { position: absolute; inset-inline-start: -31px; top: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: 2px solid var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+.tl__dot--live { border-color: var(--gold); box-shadow: 0 0 12px var(--gold); }
+.tl__card { padding: 24px; }
+.tl__card h3 { font-size: 20px; margin-bottom: 6px; }
+.tl__date { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; color: var(--gold); margin-bottom: 8px; }
+.tl__sub { color: var(--muted); margin-bottom: 16px; }
+
+/* ---------- Journey ---------- */
+.journey { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; counter-reset: j; }
+.step { position: relative; padding: 26px 22px 22px; }
+.step__n { position: absolute; top: 18px; inset-inline-end: 18px; font-family: var(--display); font-size: 40px; font-weight: 800; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(63, 224, 255, .45); }
+.step h3 { font-size: 18px; margin-bottom: 8px; padding-inline-end: 40px; }
+.step p:last-child { color: var(--muted); font-size: 14.5px; margin: 0; }
+.step--next { border-style: dashed; border-color: rgba(224, 189, 114, .45); }
+
+/* ---------- Services ---------- */
+.services { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; }
+.service { padding: 24px; transition: transform .3s var(--ease), box-shadow .3s, border-color .3s; }
+.service:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, .5); box-shadow: 0 0 0 1px rgba(139, 92, 246, .3), 0 0 30px -8px rgba(139, 92, 246, .6); }
+.service__ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 16px; color: var(--purple); background: rgba(139, 92, 246, .12); border: 1px solid rgba(139, 92, 246, .3); }
+.service__ic svg { width: 24px; height: 24px; }
+.service h3 { font-size: 18px; margin-bottom: 8px; }
+.service p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+/* ---------- CV page ---------- */
+.cv-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+.cv-sheet { display: grid; gap: 24px; justify-items: center; padding: clamp(14px, 3vw, 34px); border-radius: var(--radius); background: #d9d9d9; border: 1px solid #bdbdbd; }
+:root[data-theme="light"] .cv-sheet { background: #e6e6e6; }
+.cv-page { margin: 0; width: min(100%, 860px); background: #fff; box-shadow: 0 10px 40px rgba(0, 0, 0, .35); }
+.cv-page img { width: 100%; height: auto; filter: grayscale(1); cursor: zoom-in; }
+.lightbox { position: fixed; inset: 0; z-index: 95; background: rgba(10, 10, 10, .92); }
+.lightbox__scroll { width: 100%; height: 100%; overflow: auto; padding: 60px 16px 24px; }
+.lightbox__scroll img { width: 1600px; max-width: none; margin: 0 auto; filter: grayscale(1); background: #fff; }
+.lightbox__x { position: fixed; top: 14px; inset-inline-end: 14px; background: #222; color: #fff; border-color: #444; z-index: 2; }
+
+/* ---------- Contact ---------- */
+.contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; align-items: start; }
+.contact__cards { display: grid; gap: 14px; }
+.ccard { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; align-items: center; padding: 18px 20px; }
+.ccard__ic { width: 44px; height: 44px; padding: 10px; border-radius: 12px; color: var(--cyan); background: rgba(63, 224, 255, .1); border: 1px solid rgba(63, 224, 255, .25); grid-row: span 2; }
+.ccard h3 { font-size: 15px; color: var(--muted); font-weight: 600; }
+.ccard__val { margin: 2px 0 0; font-weight: 600; font-size: 16px; overflow-wrap: anywhere; text-align: start; unicode-bidi: plaintext; }
+.ccard__act { display: flex; flex-wrap: wrap; gap: 8px; grid-column: 2; margin-top: 8px; }
+.form { padding: clamp(20px, 3vw, 32px); display: grid; gap: 16px; }
+.form h3 { font-size: 20px; }
+.form__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.form input, .form textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink); padding: 12px 14px; border-radius: 12px;
+  background: rgba(79, 139, 255, .06); border: 1px solid var(--line); transition: border-color .2s, box-shadow .2s;
+}
+.form input:focus, .form textarea:focus { outline: none; border-color: var(--cyan); box-shadow: var(--glow); }
+.form textarea { resize: vertical; min-height: 130px; }
+.form__note { font-size: 13.5px; color: var(--muted); margin: 0; padding: 10px 12px; border-radius: 10px; border: 1px dashed var(--line); }
+.form__status { margin: 0; font-size: 14px; min-height: 1em; }
+.form__status.is-err { color: #f87171; }
+.form__status.is-ok { color: #34d399; }
+.form .btn { justify-self: start; }
+
+/* ---------- Footer ---------- */
+.footer {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; gap: 24px; align-items: center;
+  padding: 30px clamp(18px, 5vw, 72px); border-top: 1px solid var(--line);
+  background: linear-gradient(180deg, transparent, rgba(63, 224, 255, .04));
+}
+.footer__brand { display: grid; gap: 2px; }
+.footer__brand strong { font-family: var(--display); font-size: 18px; }
+.footer__brand > span { color: var(--cyan); font-size: 14px; }
+.footer__contact { margin: 8px 0 0; color: var(--muted); font-size: 13.5px; text-align: start; unicode-bidi: plaintext; }
+.footer__contact a:hover { color: var(--cyan); }
+.footer__nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--muted); }
+.footer__nav a:hover { color: var(--cyan); }
+.footer__social { display: flex; gap: 8px; }
+.footer__social a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); }
+.footer__social a:hover { color: var(--cyan); border-color: var(--cyan); }
+.footer__copy { grid-column: 1 / -1; margin: 0; font-size: 13px; color: var(--muted); padding-top: 16px; border-top: 1px solid var(--line); }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; z-index: 120; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+  padding: 12px 20px; border-radius: 12px; background: var(--bg2); color: var(--ink); border: 1px solid rgba(63, 224, 255, .4); box-shadow: var(--glow); font-weight: 600; font-size: 14.5px;
+  transition: opacity .25s, transform .3s var(--ease);
+}
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== animations.css ===== */
+/* =========================================================
+   Animations — intro, poem transition, stars, floating chips,
+   portrait ring, scroll reveal. Reduced motion respected below.
+   ========================================================= */
+
+/* ---------- Starfields (shared by intro and transition) ---------- */
+.stars { position: absolute; inset: -50%; pointer-events: none; }
+.stars--a {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent 60%),
+    radial-gradient(1px 1px at 120px 80px, #9eeaff, transparent 60%),
+    radial-gradient(1.5px 1.5px at 200px 160px, #fff, transparent 60%),
+    radial-gradient(1px 1px at 60px 190px, #c7b5ff, transparent 60%),
+    radial-gradient(1px 1px at 250px 40px, #fff, transparent 60%);
+  background-size: 280px 220px;
+  opacity: .55;
+  animation: drift 40s linear infinite, twinkle 4s ease-in-out infinite alternate;
+}
+.stars--b {
+  background-image:
+    radial-gradient(1.5px 1.5px at 40px 60px, #ffe7a8, transparent 60%),
+    radial-gradient(1px 1px at 160px 120px, #9eeaff, transparent 60%),
+    radial-gradient(2px 2px at 300px 260px, #fff, transparent 60%);
+  background-size: 360px 320px;
+  opacity: .45;
+  animation: drift 70s linear infinite reverse, twinkle 6s ease-in-out infinite alternate-reverse;
+}
+@keyframes drift { to { transform: translate3d(140px, -90px, 0); } }
+@keyframes twinkle { from { opacity: .25; } to { opacity: .7; } }
+
+/* ---------- Intro ---------- */
+.intro {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at center, #0d1a44 0%, #050816 60%, #020309 100%);
+  transition: opacity .55s ease, transform .55s ease;
+}
+.no-intro .intro { display: none; }
+.intro.is-out { opacity: 0; transform: scale(1.04); pointer-events: none; }
+.intro__light {
+  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
+  background: radial-gradient(circle, rgba(79, 139, 255, .35), rgba(139, 92, 246, .22) 35%, transparent 65%);
+  animation: breathe 2.4s ease-in-out infinite alternate;
+}
+@keyframes breathe { from { transform: scale(.85); opacity: .7; } to { transform: scale(1.05); opacity: 1; } }
+.intro__content { position: relative; text-align: center; padding: 0 20px; }
+.intro__name {
+  margin: 0; font-family: 'Sora', sans-serif; font-weight: 800; letter-spacing: .18em;
+  font-size: clamp(34px, 8vw, 86px); color: #eaf6ff;
+  text-shadow: 0 0 18px rgba(63, 224, 255, .8), 0 0 50px rgba(139, 92, 246, .6);
+  opacity: 0; animation: introIn .9s .1s var(--ease) forwards;
+}
+.intro__title {
+  margin: 14px 0 0; font-family: 'Sora', sans-serif; font-weight: 600; letter-spacing: .42em;
+  font-size: clamp(12px, 1.8vw, 18px); color: #3fe0ff; opacity: 0;
+  animation: introIn .9s .45s var(--ease) forwards;
+}
+.intro__line { display: block; height: 1px; width: 0; margin: 22px auto 0; background: linear-gradient(90deg, transparent, #e0bd72, transparent); animation: lineGrow 1s .6s var(--ease) forwards; }
+@keyframes introIn { from { opacity: 0; transform: translateY(14px); filter: blur(8px); letter-spacing: .5em; } to { opacity: 1; transform: none; filter: none; } }
+@keyframes lineGrow { to { width: min(320px, 60vw); } }
+.intro__skip, .veil__skip {
+  position: absolute; bottom: 26px; inset-inline-end: 26px; min-height: 40px; padding: 8px 18px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .25); color: #dfe8ff; background: rgba(255, 255, 255, .06); font-size: 14px; font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+.intro__skip:hover, .veil__skip:hover { border-color: #3fe0ff; color: #fff; }
+
+/* ---------- Poem transition ---------- */
+.veil {
+  position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(79, 139, 255, .18), transparent 70%),
+    radial-gradient(40% 40% at 80% 20%, rgba(139, 92, 246, .28), transparent 70%),
+    radial-gradient(40% 40% at 15% 85%, rgba(63, 224, 255, .14), transparent 70%),
+    #040817;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .38s ease, visibility 0s .52s;
+  cursor: pointer;
+}
+.veil.is-on { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .38s ease; }
+.veil.is-out { opacity: 0; visibility: visible; transition: opacity .52s ease; }
+.veil__light {
+  position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(63, 224, 255, .12), rgba(139, 92, 246, .2), rgba(224, 189, 114, .1), rgba(63, 224, 255, .12));
+  filter: blur(60px); animation: spin 14s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.veil__inner { position: relative; text-align: center; padding: 24px; max-width: 900px; transform: scale(.97); transition: transform 2.8s var(--ease); }
+.veil.is-on .veil__inner { transform: scale(1); }
+.veil.is-out .veil__inner { transform: scale(1.035); transition: transform .52s ease; }
+
+.veil__sig { display: inline-flex; align-items: center; gap: 14px; margin: 0 0 28px; color: #9fb3dd; font-family: 'Sora', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+html[lang="ar"] .veil__sig { letter-spacing: 0; font-family: 'Cairo', sans-serif; font-size: 14px; }
+.veil__sig i { width: 30px; height: 1px; background: linear-gradient(90deg, transparent, #e0bd72, transparent); }
+
+.poem { display: grid; gap: clamp(6px, 1.4vh, 14px); }
+.poem__line {
+  display: block; opacity: 0; transform: translateY(14px); filter: blur(6px);
+  font-family: 'Cormorant Garamond', Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: clamp(22px, 3.4vw, 38px); line-height: 1.35; color: #f2d58f;
+  text-shadow: 0 0 22px rgba(224, 189, 114, .35), 0 0 2px rgba(63, 224, 255, .5);
+}
+.poem[lang="ar"] .poem__line {
+  font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif; font-style: normal; font-weight: 700;
+  font-size: clamp(26px, 4.4vw, 50px); line-height: 1.6;
+  background: linear-gradient(180deg, #fbe7b0, #e0bd72 55%, #c99a3e); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 0 14px rgba(224, 189, 114, .3)) drop-shadow(0 0 1px rgba(63, 224, 255, .6));
+}
+.veil.is-lines .poem__line { animation: lineIn .7s var(--ease) forwards; animation-delay: calc(var(--i) * 300ms); }
+.veil.is-lines .poem[lang="ar"] .poem__line { animation-name: lineInAr; }
+@keyframes lineIn { to { opacity: 1; transform: none; filter: none; } }
+@keyframes lineInAr { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.veil__dest { margin: 30px 0 0; font-size: 13px; color: #7f93bf; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transition: opacity .4s .9s; }
+html[lang="ar"] .veil__dest { letter-spacing: 0; }
+.veil.is-lines .veil__dest { opacity: 1; }
+.veil__dest::before { content: "— "; }
+.veil__dest::after { content: " —"; }
+
+/* ---------- Hero motion ---------- */
+.avatar__ring { animation: spin 9s linear infinite; }
+.chip-float { animation: float 6s ease-in-out infinite; }
+.f2 { animation-delay: -1s; } .f3 { animation-delay: -2.2s; } .f4 { animation-delay: -3.1s; } .f5 { animation-delay: -4s; } .f6 { animation-delay: -5s; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.dot { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(52, 211, 153, 0); } }
+
+.view.is-active { animation: viewIn .6s var(--ease); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .stars, .veil__light, .intro__light { animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  /* Poem still appears on every transition — just without movement */
+  .veil, .veil.is-on, .veil.is-out { transition: opacity .2s linear !important; }
+  .veil__inner, .veil.is-on .veil__inner, .veil.is-out .veil__inner { transform: none !important; }
+  .poem__line { transform: none; filter: none; }
+  .veil.is-lines .poem__line { animation: none !important; opacity: 1; }
+  .veil.is-lines .veil__dest { opacity: 1; transition: none; }
+  .intro__name, .intro__title { animation: none !important; opacity: 1; }
+  .intro__line { animation: none !important; width: min(320px, 60vw); }
+}
+
+/* ===== responsive.css ===== */
+/* =========================================================
+   Responsive layout — laptop, tablet, mobile drawer
+   ========================================================= */
+
+@media (max-width: 1180px) {
+  .about { grid-template-columns: minmax(0, 1fr); }
+  .contact { grid-template-columns: minmax(0, 1fr); }
+  .footer { grid-template-columns: minmax(0, 1fr) auto; }
+  .footer__nav { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* ---------- Tablet & mobile: sidebar becomes a drawer ---------- */
+@media (max-width: 900px) {
+  .topbar {
+    position: sticky; top: 0; z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: rgba(6, 11, 26, .82); border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  :root[data-theme="light"] .topbar { background: rgba(255, 255, 255, .86); }
+  .topbar__brand { font-family: var(--display); font-weight: 700; font-size: 16px; display: flex; gap: 8px; align-items: center; }
+  .topbar { position: fixed; inset-inline: 0; }
+  .main, .sb-collapsed .main { margin-inline-start: 0; padding-top: 64px; }
+
+  .sidebar, .sb-collapsed .sidebar { width: min(300px, 86vw); transform: translateX(-105%); box-shadow: 20px 0 60px rgba(0, 0, 0, .5); z-index: 80; }
+  html[dir="rtl"] .sidebar, html[dir="rtl"] .sb-collapsed .sidebar { transform: translateX(105%); }
+  .drawer-open .sidebar, html[dir="rtl"] .drawer-open .sidebar { transform: none; }
+  .sidebar__collapse { display: none; }
+  .sidebar__close { display: inline-grid; position: absolute; top: 16px; inset-inline-end: 14px; }
+  .profile { padding-inline-end: 52px; }
+  .profile__text span { white-space: normal; }
+  .scrim { display: block; position: fixed; inset: 0; z-index: 70; background: rgba(2, 6, 18, .6); opacity: 0; pointer-events: none; transition: opacity .3s; }
+  .drawer-open .scrim { opacity: 1; pointer-events: auto; }
+
+  /* undo collapsed-mode visuals inside the drawer */
+  .sb-collapsed .profile { justify-content: flex-start; padding-inline: 4px 52px; }
+  .sb-collapsed .profile__text, .sb-collapsed .nav a span, .sb-collapsed .switch__label { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+  .sb-collapsed .nav a, .sb-collapsed .switch { justify-content: flex-start; padding-inline: 12px; }
+  .sb-collapsed .socials { flex-direction: row; }
+  .sb-collapsed [data-tip]:hover::after { display: none; }
+
+  .hero { min-height: calc(100vh - 64px); }
+  .hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .hero__visual { order: -1; max-width: 340px; }
+  .hero__copy { text-align: center; }
+  .hero__intro { margin-inline: auto; }
+  .hero__stack, .hero__cta, .hero__social { justify-content: center; }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 15.5px; }
+  .view { padding: 34px 16px 44px; }
+  .sec-head { margin-bottom: 26px; }
+  .sec-sub { font-size: 15.5px; }
+  .hero__visual { max-width: 270px; }
+  .chip-float { min-width: 44px; height: 44px; font-size: 13px; border-radius: 12px; padding: 0 9px; }
+  .hero__cta .btn { flex: 1 1 100%; }
+  .about__cards { grid-template-columns: minmax(0, 1fr); }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .form__row { grid-template-columns: minmax(0, 1fr); }
+  .form .btn { justify-self: stretch; }
+  .ccard { grid-template-columns: minmax(0, 1fr); }
+  .ccard__ic { grid-row: auto; }
+  .ccard__act { grid-column: 1; }
+  .pm__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .modal { padding: 0; align-items: end; }
+  .modal__panel { max-height: 94vh; border-radius: 20px 20px 0 0; }
+  .cv-actions .btn { flex: 1 1 calc(50% - 10px); }
+  .footer { grid-template-columns: minmax(0, 1fr); text-align: start; }
+  .footer__nav { grid-row: auto; }
+  .intro__name { letter-spacing: .1em; }
+  .intro__title { letter-spacing: .25em; }
+  .intro__skip, .veil__skip { bottom: 18px; inset-inline-end: 18px; }
+  .veil__sig { flex-direction: column; gap: 6px; font-size: 11px; }
+  .veil__sig i { display: none; }
+  .timeline { padding-inline-start: 26px; }
+  .tl__dot { inset-inline-start: -24px; }
+  .timeline::before { inset-inline-start: 6px; }
+}
+
+@media (max-width: 380px) {
+  .cv-actions .btn { flex-basis: 100%; }
+}
+
+/* Short landscape screens: keep the poem compact */
+@media (max-height: 520px) {
+  .veil__sig { margin-bottom: 12px; }
+  .poem__line { font-size: 20px !important; line-height: 1.35 !important; }
+  .veil__dest { margin-top: 12px; }
+}
+</style>
+<script>
+/* Apply saved theme/language before paint to avoid a flash */
+(function(){try{var t=localStorage.getItem('ha-theme'),l=localStorage.getItem('ha-lang'),r=document.documentElement;
+if(t==='light'||t==='dark')r.setAttribute('data-theme',t);
+if(l==='ar'){r.lang='ar';r.dir='rtl';}
+if(sessionStorage.getItem('ha-intro-seen'))r.classList.add('no-intro');}catch(e){}})();
+</script>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5M22 9v6"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 13l-8 8-2-2-6.3-6.3a4 4 0 0 0 5-5z" transform="translate(-1 -1)"/><path d="M3 21l6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4z"/><path d="M9 8.5c.2 2.6 2.4 5 5 5.6l1.2-1.2 1.8.8c-.2 1.3-1.2 2-2.4 1.9-3.4-.4-6.5-3.4-6.8-6.9-.1-1.2.6-2.2 1.9-2.4l.8 1.8z"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="13" rx="5"/><path d="M12 7v13M3 13h4M17 13h4M4 7l3 2M20 7l-3 2M4 19l3-2M20 19l-3-2M9 4l1.5 2M15 4l-1.5 2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<!-- ============ CINEMATIC INTRO ============ -->
+<div id="intro" class="intro" aria-hidden="true">
+  <div class="intro__light"></div>
+  <div class="stars stars--a"></div><div class="stars stars--b"></div>
+  <div class="intro__content">
+    <p class="intro__name">HOSSAM ADEL</p>
+    <p class="intro__title">FULL STACK .NET DEVELOPER</p>
+    <span class="intro__line"></span>
+  </div>
+  <button class="intro__skip" type="button" data-i18n="intro.skip">Skip</button>
+</div>
+
+<!-- ============ POEM TRANSITION OVERLAY ============ -->
+<div id="veil" class="veil" aria-hidden="true">
+  <div class="veil__light"></div>
+  <div class="stars stars--a"></div><div class="stars stars--b"></div>
+  <div class="veil__inner">
+    <p class="veil__sig"><span>Hossam Adel</span><i></i><span data-i18n="role">Full Stack .NET Developer</span></p>
+    <div class="poem" id="poem"></div>
+    <p class="veil__dest" id="veilDest"></p>
+  </div>
+  <button class="veil__skip" type="button" data-i18n="veil.skip">Skip</button>
+</div>
+
+<canvas id="sky" class="sky" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div>
+
+<!-- ============ MOBILE TOP BAR ============ -->
+<header class="topbar">
+  <button class="icon-btn" id="drawerOpen" type="button" aria-controls="sidebar" aria-expanded="false" data-i18n-attr="aria-label:a11y.openMenu" aria-label="Open menu"><svg><use href="#i-menu"/></svg></button>
+  <a class="topbar__brand" href="#home" data-nav="home"><span class="mono">HA</span> Hossam Adel</a>
+  <button class="icon-btn" type="button" data-action="theme" data-i18n-attr="aria-label:a11y.theme" aria-label="Switch theme"><svg class="ic-sun"><use href="#i-sun"/></svg><svg class="ic-moon"><use href="#i-moon"/></svg></button>
+</header>
+<div class="scrim" id="scrim"></div>
+
+<!-- ============ SIDEBAR ============ -->
+<aside class="sidebar" id="sidebar" aria-label="Sidebar">
+  <button class="sidebar__collapse" id="collapseBtn" type="button" data-i18n-attr="aria-label:a11y.collapse" aria-label="Collapse sidebar" aria-expanded="true"><svg><use href="#i-chev"/></svg></button>
+  <button class="icon-btn sidebar__close" id="drawerClose" type="button" data-i18n-attr="aria-label:a11y.closeMenu" aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+
+  <div class="profile">
+    <div class="avatar avatar--sm"><img src="assets/images/profile.jpg" alt="Hossam Adel" data-i18n-attr="alt:a11y.photo" width="96" height="96"></div>
+    <div class="profile__text">
+      <strong>Hossam Adel</strong>
+      <span data-i18n="role">Full Stack .NET Developer</span>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Main">
+    <ul id="navList">
+      <li><a href="#home" data-nav="home"><svg><use href="#i-home"/></svg><span data-i18n="nav.home">Home</span></a></li>
+      <li><a href="#about" data-nav="about"><svg><use href="#i-user"/></svg><span data-i18n="nav.about">About Me</span></a></li>
+      <li><a href="#skills" data-nav="skills"><svg><use href="#i-code"/></svg><span data-i18n="nav.skills">Skills</span></a></li>
+      <li><a href="#projects" data-nav="projects"><svg><use href="#i-grid"/></svg><span data-i18n="nav.projects">Projects</span></a></li>
+      <li><a href="#education" data-nav="education"><svg><use href="#i-cap"/></svg><span data-i18n="nav.education">Education</span></a></li>
+      <li><a href="#training" data-nav="training"><svg><use href="#i-award"/></svg><span data-i18n="nav.training">Training</span></a></li>
+      <li><a href="#journey" data-nav="journey"><svg><use href="#i-route"/></svg><span data-i18n="nav.journey">My Journey</span></a></li>
+      <li><a href="#services" data-nav="services"><svg><use href="#i-tool"/></svg><span data-i18n="nav.services">Services</span></a></li>
+      <li><a href="#cv" data-nav="cv"><svg><use href="#i-file"/></svg><span data-i18n="nav.cv">My CV</span></a></li>
+      <li><a href="#contact" data-nav="contact"><svg><use href="#i-mail"/></svg><span data-i18n="nav.contact">Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <div class="sidebar__foot">
+    <div class="socials">
+      <a href="https://github.com/hossam-adel1" target="_blank" rel="noopener" aria-label="GitHub" data-tip="GitHub"><svg><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/hossam-adel-mahjoup-29605b337" target="_blank" rel="noopener" aria-label="LinkedIn" data-tip="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+      <a href="#contact" data-nav="contact" data-i18n-attr="aria-label:nav.contact;data-tip:nav.contact" aria-label="Contact" data-tip="Contact"><svg><use href="#i-mail"/></svg></a>
+    </div>
+    <div class="switches">
+      <button class="switch" type="button" data-action="lang" data-i18n-attr="aria-label:a11y.lang;data-tip:a11y.lang" aria-label="Switch language" data-tip="Language"><svg><use href="#i-globe"/></svg><span class="switch__label" data-i18n="lang.other">العربية</span></button>
+      <button class="switch" type="button" data-action="theme" data-i18n-attr="aria-label:a11y.theme;data-tip:a11y.theme" aria-label="Switch theme" data-tip="Theme"><svg class="ic-sun"><use href="#i-sun"/></svg><svg class="ic-moon"><use href="#i-moon"/></svg><span class="switch__label theme-label" data-i18n="theme.toLight">Light mode</span></button>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ MAIN ============ -->
+<main id="main" class="main" tabindex="-1">
+
+  <!-- HOME / HERO -->
+  <section class="view hero" id="home" data-view aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="badge"><span class="dot"></span><span data-i18n="hero.status">Open to junior roles &amp; internships</span></p>
+        <h1 id="hero-title" class="hero__name">Hossam Adel</h1>
+        <p class="hero__role"><span class="grad" data-i18n="role">Full Stack .NET Developer</span></p>
+        <p class="hero__intro" data-i18n="hero.intro">Hi, I'm Hossam Adel, a Full Stack .NET Developer passionate about building modern web applications, developing backend systems, designing databases, and creating responsive digital experiences.</p>
+        <ul class="hero__stack" aria-label="Core technologies">
+          <li>C#</li><li>ASP.NET Core</li><li>Web API</li><li>EF Core</li><li>SQL Server</li><li>JavaScript</li>
+        </ul>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projects" data-nav="projects"><span data-i18n="hero.explore">Explore Projects</span><svg class="flip"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn--ghost" href="assets/files/Hossam_Adel_CV.pdf" download="Hossam_Adel_CV.pdf"><svg><use href="#i-download"/></svg><span data-i18n="hero.download">Download CV</span></a>
+          <a class="btn btn--ghost" href="#contact" data-nav="contact"><svg><use href="#i-mail"/></svg><span data-i18n="hero.contact">Contact Me</span></a>
+        </div>
+        <div class="hero__social">
+          <a href="https://github.com/hossam-adel1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg><span>github.com/hossam-adel1</span></a>
+          <a href="https://www.linkedin.com/in/hossam-adel-mahjoup-29605b337" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg><span>LinkedIn</span></a>
+          <span class="hero__loc"><svg><use href="#i-pin"/></svg><span data-i18n="loc">Fayoum, Egypt</span></span>
+        </div>
+      </div>
+
+      <div class="hero__visual">
+        <div class="orbit" aria-hidden="true">
+          <span class="chip-float f1">C#</span>
+          <span class="chip-float f2">.NET</span>
+          <span class="chip-float f3">SQL</span>
+          <span class="chip-float f4">API</span>
+          <span class="chip-float f5">JS</span>
+          <span class="chip-float f6">&lt;/&gt;</span>
+        </div>
+        <div class="avatar avatar--lg">
+          <span class="avatar__ring" aria-hidden="true"></span>
+          <img src="assets/images/profile.jpg" alt="Portrait of Hossam Adel" data-i18n-attr="alt:a11y.photo" width="420" height="420" fetchpriority="high">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="view" id="about" data-view aria-labelledby="about-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="about.kicker">About me</p>
+      <h2 id="about-h" data-i18n="about.title">A student who builds, and keeps learning</h2>
+    </header>
+    <div class="about">
+      <article class="glass about__lead reveal">
+        <p data-i18n="about.p1">I'm a Computer Science student at the Egyptian E-Learning University and an aspiring Full Stack .NET Developer. I enjoy turning ideas into practical web applications — from the database schema, through the backend logic, to the interface people actually use.</p>
+        <p data-i18n="about.p2">My hands-on training is in C#, ASP.NET Core, Entity Framework Core and SQL Server, alongside HTML, CSS and JavaScript on the frontend. I'm now looking for a Junior Full Stack .NET Developer role or an internship where I can contribute, learn from experienced engineers and keep growing.</p>
+        <dl class="facts">
+          <div><dt data-i18n="about.f.loc">Location</dt><dd data-i18n="loc">Fayoum, Egypt</dd></div>
+          <div><dt data-i18n="about.f.study">Studying</dt><dd data-i18n="about.f.studyV">B.Sc. Computers &amp; Information — 3rd year</dd></div>
+          <div><dt data-i18n="about.f.goal">Looking for</dt><dd data-i18n="about.f.goalV">Junior Full Stack .NET role or internship</dd></div>
+          <div><dt data-i18n="about.f.lang">Languages</dt><dd data-i18n="about.f.langV">Arabic (native) · English (beginner)</dd></div>
+        </dl>
+      </article>
+      <div class="about__cards">
+        <article class="glass mini reveal"><svg><use href="#i-layers"/></svg><h3 data-i18n="about.c1.t">Backend development</h3><p data-i18n="about.c1.d">Building APIs and MVC applications with ASP.NET Core, structured around clear layers and SOLID principles.</p></article>
+        <article class="glass mini reveal"><svg><use href="#i-db"/></svg><h3 data-i18n="about.c2.t">Database design</h3><p data-i18n="about.c2.d">Designing relational schemas, relationships and ERDs in SQL Server, and mapping them with EF Core.</p></article>
+        <article class="glass mini reveal"><svg><use href="#i-monitor"/></svg><h3 data-i18n="about.c3.t">Frontend development</h3><p data-i18n="about.c3.d">Responsive, accessible interfaces with HTML, CSS and vanilla JavaScript.</p></article>
+        <article class="glass mini reveal"><svg><use href="#i-refresh"/></svg><h3 data-i18n="about.c4.t">Always learning</h3><p data-i18n="about.c4.d">Currently in the DEPI Full Stack .NET track, sharpening my skills project by project.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="view" id="skills" data-view aria-labelledby="skills-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="skills.kicker">Technical skills</p>
+      <h2 id="skills-h" data-i18n="skills.title">The tools I learn and build with</h2>
+      <p class="sec-sub" data-i18n="skills.sub">Grouped by area. No percentages — just what I've studied and used in training and projects.</p>
+    </header>
+    <div class="skills" id="skillsGrid"></div>
+    <div class="glass exposure reveal">
+      <h3 data-i18n="skills.exposure">Also explored (listed on my CV)</h3>
+      <ul class="chips" id="exposureList"></ul>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="view" id="projects" data-view aria-labelledby="projects-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="projects.kicker">Projects</p>
+      <h2 id="projects-h" data-i18n="projects.title">Things I've built</h2>
+      <p class="sec-sub" data-i18n="projects.sub">Academic and personal projects. Cover images are illustrative artwork, not screenshots of the applications.</p>
+    </header>
+    <div class="filters" role="group" data-i18n-attr="aria-label:projects.filterLabel" aria-label="Filter projects" id="filters"></div>
+    <div class="projects" id="projectGrid"></div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="view" id="education" data-view aria-labelledby="edu-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="edu.kicker">Education</p>
+      <h2 id="edu-h" data-i18n="edu.title">Where I study</h2>
+    </header>
+    <ol class="timeline">
+      <li class="tl reveal">
+        <span class="tl__dot"></span>
+        <div class="glass tl__card">
+          <p class="tl__date" data-i18n="edu.date">Aug 2024 — Jul 2028 (expected)</p>
+          <h3 data-i18n="edu.uni">Egyptian E-Learning University (EELU)</h3>
+          <p class="tl__sub" data-i18n="edu.deg">B.Sc. in Computers and Information — Faculty of Computers and Information</p>
+          <p><span class="tag tag--live" data-i18n="edu.year">Third year · in progress</span></p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- TRAINING -->
+  <section class="view" id="training" data-view aria-labelledby="tr-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="tr.kicker">Training &amp; programs</p>
+      <h2 id="tr-h" data-i18n="tr.title">Structured training tracks</h2>
+    </header>
+    <ol class="timeline">
+      <li class="tl reveal">
+        <span class="tl__dot tl__dot--live"></span>
+        <div class="glass tl__card">
+          <p class="tl__date"><span data-i18n="tr.depi.date">2026 — Present</span> <span class="tag tag--live" data-i18n="tag.ongoing">Ongoing</span></p>
+          <h3 data-i18n="tr.depi.t">Digital Egypt Pioneers Initiative (DEPI)</h3>
+          <p class="tl__sub" data-i18n="tr.depi.s">Full Stack .NET Development Track</p>
+          <ul class="chips"><li>C#</li><li>.NET</li><li>ASP.NET Core Web API</li><li>ASP.NET MVC</li><li>Entity Framework Core</li><li>SQL Server</li><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Git &amp; GitHub</li><li data-i18n="chip.docker">Docker fundamentals</li></ul>
+        </div>
+      </li>
+      <li class="tl reveal">
+        <span class="tl__dot"></span>
+        <div class="glass tl__card">
+          <p class="tl__date"><span data-i18n="tr.rowad.date">Training track</span></p>
+          <h3 data-i18n="tr.rowad.t">Rowad Egypt Digital Initiative</h3>
+          <p class="tl__sub" data-i18n="tr.rowad.s">Full Stack .NET Web Developer Track — including capstone project development</p>
+          <ul class="chips"><li>C#</li><li>SQL Server</li><li>Git &amp; GitHub</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>ASP.NET Core</li><li>Web API</li><li>MVC</li><li data-i18n="chip.testing">Testing</li><li data-i18n="chip.dockerB">Docker basics</li><li data-i18n="chip.prompt">Prompt Engineering</li></ul>
+        </div>
+      </li>
+      <li class="tl reveal">
+        <span class="tl__dot"></span>
+        <div class="glass tl__card">
+          <p class="tl__date" data-i18n="tr.add.date">Professional skills</p>
+          <h3 data-i18n="tr.add.t">Additional training</h3>
+          <ul class="chips"><li data-i18n="tr.add.1">CV writing</li><li data-i18n="tr.add.2">Interview preparation</li><li data-i18n="tr.add.3">Skills for professional freelancers</li></ul>
+        </div>
+      </li>
+    </ol>
+    <p class="note" data-i18n="tr.note">Program details are taken from my CV. No certificates are listed here.</p>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="view" id="journey" data-view aria-labelledby="jr-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="jr.kicker">My journey</p>
+      <h2 id="jr-h" data-i18n="jr.title">From first lines of code to full stack</h2>
+    </header>
+    <div class="journey">
+      <article class="glass step reveal"><span class="step__n">1</span><p class="tl__date" data-i18n="jr.1.d">August 2024</p><h3 data-i18n="jr.1.t">Started Computer Science</h3><p data-i18n="jr.1.p">Joined the Faculty of Computers and Information at EELU.</p></article>
+      <article class="glass step reveal"><span class="step__n">2</span><p class="tl__date" data-i18n="jr.2.d">Frontend foundations</p><h3 data-i18n="jr.2.t">Building for the web</h3><p data-i18n="jr.2.p">Learned HTML, CSS and JavaScript and published frontend projects on GitHub Pages.</p></article>
+      <article class="glass step reveal"><span class="step__n">3</span><p class="tl__date" data-i18n="jr.3.d">Rowad Egypt Digital</p><h3 data-i18n="jr.3.t">Going full stack with .NET</h3><p data-i18n="jr.3.p">Trained in C#, ASP.NET Core, MVC, Web API and SQL Server, and worked on a capstone project.</p></article>
+      <article class="glass step reveal"><span class="step__n">4</span><p class="tl__date" data-i18n="jr.4.d">Team academic project</p><h3 data-i18n="jr.4.t">HR Management System</h3><p data-i18n="jr.4.p">Built a web-based HR platform with ASP.NET Core MVC, EF Core and ASP.NET Core Identity.</p></article>
+      <article class="glass step reveal"><span class="step__n">5</span><p class="tl__date" data-i18n="jr.5.d">2026 — Present</p><h3 data-i18n="jr.5.t">DEPI Full Stack .NET track</h3><p data-i18n="jr.5.p">Deepening backend, database and frontend skills in a structured national program.</p></article>
+      <article class="glass step step--next reveal"><span class="step__n">→</span><p class="tl__date" data-i18n="jr.6.d">Next</p><h3 data-i18n="jr.6.t">First professional role</h3><p data-i18n="jr.6.p">Looking for a Junior Full Stack .NET Developer position or internship.</p></article>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="view" id="services" data-view aria-labelledby="sv-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="sv.kicker">Services</p>
+      <h2 id="sv-h" data-i18n="sv.title">How I can help</h2>
+      <p class="sec-sub" data-i18n="sv.sub">Small to mid-sized work that matches what I've learned and built. Scope and timing agreed honestly up front.</p>
+    </header>
+    <div class="services" id="servicesGrid"></div>
+  </section>
+
+  <!-- CV -->
+  <section class="view cvpage" id="cv" data-view aria-labelledby="cv-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="cv.kicker">My CV</p>
+      <h2 id="cv-h" data-i18n="cv.title">Curriculum vitae</h2>
+      <p class="sec-sub" data-i18n="cv.sub">A grayscale preview of my original CV. The download is the original PDF.</p>
+    </header>
+    <div class="cv-actions">
+      <a class="btn btn--primary" href="assets/files/Hossam_Adel_CV.pdf" download="Hossam_Adel_CV.pdf"><svg><use href="#i-download"/></svg><span data-i18n="cv.download">Download My CV</span></a>
+      <a class="btn btn--ghost" href="assets/files/Hossam_Adel_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg><span data-i18n="cv.view">View Full CV</span></a>
+      <button class="btn btn--ghost" type="button" id="cvZoom"><svg><use href="#i-zoom"/></svg><span data-i18n="cv.zoom">Zoom</span></button>
+      <a class="btn btn--ghost" href="#home" data-nav="home"><svg class="flip-back"><use href="#i-arrow"/></svg><span data-i18n="cv.back">Back to Portfolio</span></a>
+    </div>
+    <div class="cv-sheet" id="cvSheet">
+      <figure class="cv-page">
+        <img src="assets/images/cv/cv-page-1.jpg" width="1786" height="2526" loading="lazy" alt="Page 1 of Hossam Adel's CV" data-i18n-attr="alt:cv.alt">
+      </figure>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="view" id="contact" data-view aria-labelledby="ct-h">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="ct.kicker">Contact</p>
+      <h2 id="ct-h" data-i18n="ct.title">Let's talk</h2>
+      <p class="sec-sub" data-i18n="ct.sub">Recruiters, companies and clients — I'd be glad to hear from you.</p>
+    </header>
+    <div class="contact">
+      <div class="contact__cards">
+        <article class="glass ccard reveal">
+          <svg class="ccard__ic"><use href="#i-mail"/></svg>
+          <div><h3 data-i18n="ct.email">Email</h3><p class="ccard__val" dir="ltr">hossam11@gmail.com</p></div>
+          <div class="ccard__act">
+            <a class="btn btn--sm btn--primary" href="mailto:hossam11@gmail.com"><span data-i18n="ct.send">Send email</span></a>
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="hossam11@gmail.com"><svg><use href="#i-copy"/></svg><span data-i18n="ct.copy">Copy</span></button>
+          </div>
+        </article>
+        <article class="glass ccard reveal">
+          <svg class="ccard__ic"><use href="#i-whatsapp"/></svg>
+          <div><h3>WhatsApp</h3><p class="ccard__val" dir="ltr">@Hossam_Adel_Allhipy</p></div>
+          <div class="ccard__act">
+            <a class="btn btn--sm btn--primary" id="waLink" href="#contact" hidden><span data-i18n="ct.wa">Chat on WhatsApp</span></a>
+            <button class="btn btn--sm btn--ghost" type="button" data-copy="@Hossam_Adel_Allhipy"><svg><use href="#i-copy"/></svg><span data-i18n="ct.copyUser">Copy username</span></button>
+          </div>
+        </article>
+        <article class="glass ccard reveal">
+          <svg class="ccard__ic"><use href="#i-linkedin"/></svg>
+          <div><h3>LinkedIn</h3><p class="ccard__val" dir="ltr">hossam-adel-mahjoup</p></div>
+          <div class="ccard__act"><a class="btn btn--sm btn--ghost" href="https://www.linkedin.com/in/hossam-adel-mahjoup-29605b337" target="_blank" rel="noopener"><span data-i18n="ct.open">Open profile</span><svg><use href="#i-external"/></svg></a></div>
+        </article>
+        <article class="glass ccard reveal">
+          <svg class="ccard__ic"><use href="#i-github"/></svg>
+          <div><h3>GitHub</h3><p class="ccard__val" dir="ltr">hossam-adel1</p></div>
+          <div class="ccard__act"><a class="btn btn--sm btn--ghost" href="https://github.com/hossam-adel1" target="_blank" rel="noopener"><span data-i18n="ct.open">Open profile</span><svg><use href="#i-external"/></svg></a></div>
+        </article>
+      </div>
+
+      <form class="glass form reveal" id="contactForm" novalidate>
+        <h3 data-i18n="ct.form">Send a message</h3>
+        <div class="form__row">
+          <label><span data-i18n="ct.f.name">Name</span><input name="name" type="text" autocomplete="name" required></label>
+          <label><span data-i18n="ct.f.email">Your email</span><input name="email" type="email" autocomplete="email" required dir="ltr"></label>
+        </div>
+        <label><span data-i18n="ct.f.subject">Subject</span><input name="subject" type="text" required></label>
+        <label><span data-i18n="ct.f.message">Message</span><textarea name="message" rows="5" required></textarea></label>
+        <p class="form__note" data-i18n="ct.f.note">This site has no backend, so the form can't send messages by itself. Submitting opens your email app with the message ready to send to me.</p>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary" type="submit"><svg><use href="#i-send"/></svg><span data-i18n="ct.f.submit">Prepare email</span></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer__brand">
+      <strong>Hossam Adel</strong>
+      <span data-i18n="role">Full Stack .NET Developer</span>
+      <p class="footer__contact" dir="ltr"><a href="mailto:hossam11@gmail.com">hossam11@gmail.com</a> · WhatsApp @Hossam_Adel_Allhipy</p>
+    </div>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#home" data-nav="home" data-i18n="nav.home">Home</a>
+      <a href="#about" data-nav="about" data-i18n="nav.about">About Me</a>
+      <a href="#projects" data-nav="projects" data-i18n="nav.projects">Projects</a>
+      <a href="#cv" data-nav="cv" data-i18n="nav.cv">My CV</a>
+      <a href="#contact" data-nav="contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://github.com/hossam-adel1" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/hossam-adel-mahjoup-29605b337" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+    </div>
+    <p class="footer__copy">© <span id="year"></span> Hossam Adel. <span data-i18n="footer.rights">All rights reserved.</span></p>
+  </footer>
+</main>
+
+<!-- PROJECT DETAILS MODAL -->
+<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel glass" tabindex="-1">
+    <button class="icon-btn modal__x" type="button" data-close data-i18n-attr="aria-label:a11y.close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <div id="pmBody"></div>
+  </div>
+</div>
+
+<!-- CV LIGHTBOX -->
+<div class="lightbox" id="cvLightbox" hidden>
+  <button class="icon-btn lightbox__x" type="button" data-i18n-attr="aria-label:a11y.close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <div class="lightbox__scroll"><img src="assets/images/cv/cv-page-1.jpg" alt="Hossam Adel CV, full size" data-i18n-attr="alt:cv.alt"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== translations.js ===== */
+/* =========================================================
+   Centralized translations — English (default) & Arabic
+   Every visible string on the site lives here.
+   ========================================================= */
+window.I18N = {
+  en: {
+    "role": "Full Stack .NET Developer",
+    "loc": "Fayoum, Egypt",
+    "lang.other": "العربية",
+    "theme.toLight": "Light mode",
+    "theme.toDark": "Dark mode",
+    "intro.skip": "Skip",
+    "veil.skip": "Skip",
+    "veil.to": "Next",
+
+    "a11y.skip": "Skip to content",
+    "a11y.openMenu": "Open menu",
+    "a11y.closeMenu": "Close menu",
+    "a11y.collapse": "Collapse or expand sidebar",
+    "a11y.theme": "Switch theme",
+    "a11y.lang": "Switch language",
+    "a11y.photo": "Portrait of Hossam Adel",
+    "a11y.close": "Close",
+
+    "nav.home": "Home",
+    "nav.about": "About Me",
+    "nav.skills": "Skills",
+    "nav.projects": "Projects",
+    "nav.education": "Education",
+    "nav.training": "Training",
+    "nav.journey": "My Journey",
+    "nav.services": "Services",
+    "nav.cv": "My CV",
+    "nav.contact": "Contact",
+
+    "hero.status": "Open to junior roles & internships",
+    "hero.intro": "Hi, I'm Hossam Adel, a Full Stack .NET Developer passionate about building modern web applications, developing backend systems, designing databases, and creating responsive digital experiences.",
+    "hero.explore": "Explore Projects",
+    "hero.download": "Download CV",
+    "hero.contact": "Contact Me",
+
+    "about.kicker": "About me",
+    "about.title": "A student who builds, and keeps learning",
+    "about.p1": "I'm a Computer Science student at the Egyptian E-Learning University and an aspiring Full Stack .NET Developer. I enjoy turning ideas into practical web applications — from the database schema, through the backend logic, to the interface people actually use.",
+    "about.p2": "My hands-on training is in C#, ASP.NET Core, Entity Framework Core and SQL Server, alongside HTML, CSS and JavaScript on the frontend. I'm now looking for a Junior Full Stack .NET Developer role or an internship where I can contribute, learn from experienced engineers and keep growing.",
+    "about.f.loc": "Location",
+    "about.f.study": "Studying",
+    "about.f.studyV": "B.Sc. Computers & Information — 3rd year",
+    "about.f.goal": "Looking for",
+    "about.f.goalV": "Junior Full Stack .NET role or internship",
+    "about.f.lang": "Languages",
+    "about.f.langV": "Arabic (native) · English (beginner)",
+    "about.c1.t": "Backend development",
+    "about.c1.d": "Building APIs and MVC applications with ASP.NET Core, structured around clear layers and SOLID principles.",
+    "about.c2.t": "Database design",
+    "about.c2.d": "Designing relational schemas, relationships and ERDs in SQL Server, and mapping them with EF Core.",
+    "about.c3.t": "Frontend development",
+    "about.c3.d": "Responsive, accessible interfaces with HTML, CSS and vanilla JavaScript.",
+    "about.c4.t": "Always learning",
+    "about.c4.d": "Currently in the DEPI Full Stack .NET track, sharpening my skills project by project.",
+
+    "skills.kicker": "Technical skills",
+    "skills.title": "The tools I learn and build with",
+    "skills.sub": "Grouped by area. No percentages — just what I've studied and used in training and projects.",
+    "skills.exposure": "Also explored (listed on my CV)",
+    "skills.cat.backend": "Backend development",
+    "skills.cat.frontend": "Frontend development",
+    "skills.cat.database": "Database",
+    "skills.cat.se": "Software engineering",
+    "skills.cat.tools": "Development tools",
+    "skill.responsive": "Responsive Web Design",
+    "skill.dbdesign": "Database Design",
+    "skill.dbrel": "Database Relationships",
+    "skill.erd": "Entity Relationship Diagrams",
+    "skill.sqlq": "SQL Queries",
+    "skill.oop": "Object-Oriented Programming",
+    "skill.solid": "SOLID Principles",
+    "skill.clean": "Clean Architecture",
+    "skill.ps": "Problem Solving",
+    "skill.testing": "Software Testing",
+    "skill.docker": "Docker Basics",
+    "skill.rest": "RESTful APIs",
+    "skill.micro": "Microservices fundamentals",
+
+    "projects.kicker": "Projects",
+    "projects.title": "Things I've built",
+    "projects.sub": "Academic and personal projects. Cover images are illustrative artwork, not screenshots of the applications.",
+    "projects.filterLabel": "Filter projects",
+    "filter.all": "All",
+    "filter.fullstack": "Full stack .NET",
+    "filter.frontend": "Frontend",
+    "type.academic": "Team academic project",
+    "type.contribution": "Frontend contribution",
+    "type.personal": "Personal project",
+    "p.details": "View details",
+    "p.github": "GitHub",
+    "p.demo": "Live demo",
+    "p.overview": "Overview",
+    "p.features": "Main features",
+    "p.tech": "Technologies",
+    "p.role": "My contribution",
+    "p.links": "Links",
+    "p.noLinks": "No public repository or demo is linked for this project yet.",
+    "p.noFeatures": "Detailed features will be added once the project write-up is ready.",
+    "p.back": "Back to projects",
+    "p.coverNote": "Cover image is illustrative artwork, not a screenshot.",
+    "p.techRepo": "See the repository for the full stack",
+
+    "edu.kicker": "Education",
+    "edu.title": "Where I study",
+    "edu.date": "Aug 2024 — Jul 2028 (expected)",
+    "edu.uni": "Egyptian E-Learning University (EELU)",
+    "edu.deg": "B.Sc. in Computers and Information — Faculty of Computers and Information",
+    "edu.year": "Third year · in progress",
+
+    "tr.kicker": "Training & programs",
+    "tr.title": "Structured training tracks",
+    "tr.depi.date": "2026 — Present",
+    "tr.depi.t": "Digital Egypt Pioneers Initiative (DEPI)",
+    "tr.depi.s": "Full Stack .NET Development Track",
+    "tr.rowad.date": "Training track",
+    "tr.rowad.t": "Rowad Egypt Digital Initiative",
+    "tr.rowad.s": "Full Stack .NET Web Developer Track — including capstone project development",
+    "tr.add.date": "Professional skills",
+    "tr.add.t": "Additional training",
+    "tr.add.1": "CV writing",
+    "tr.add.2": "Interview preparation",
+    "tr.add.3": "Skills for professional freelancers",
+    "tr.note": "Program details are taken from my CV. No certificates are listed here.",
+    "tag.ongoing": "Ongoing",
+    "chip.docker": "Docker fundamentals",
+    "chip.dockerB": "Docker basics",
+    "chip.testing": "Testing",
+    "chip.prompt": "Prompt Engineering",
+
+    "jr.kicker": "My journey",
+    "jr.title": "From first lines of code to full stack",
+    "jr.1.d": "August 2024",
+    "jr.1.t": "Started Computer Science",
+    "jr.1.p": "Joined the Faculty of Computers and Information at EELU.",
+    "jr.2.d": "Frontend foundations",
+    "jr.2.t": "Building for the web",
+    "jr.2.p": "Learned HTML, CSS and JavaScript and published frontend projects on GitHub Pages.",
+    "jr.3.d": "Rowad Egypt Digital",
+    "jr.3.t": "Going full stack with .NET",
+    "jr.3.p": "Trained in C#, ASP.NET Core, MVC, Web API and SQL Server, and worked on a capstone project.",
+    "jr.4.d": "Team academic project",
+    "jr.4.t": "HR Management System",
+    "jr.4.p": "Built a web-based HR platform with ASP.NET Core MVC, EF Core and ASP.NET Core Identity.",
+    "jr.5.d": "2026 — Present",
+    "jr.5.t": "DEPI Full Stack .NET track",
+    "jr.5.p": "Deepening backend, database and frontend skills in a structured national program.",
+    "jr.6.d": "Next",
+    "jr.6.t": "First professional role",
+    "jr.6.p": "Looking for a Junior Full Stack .NET Developer position or internship.",
+
+    "sv.kicker": "Services",
+    "sv.title": "How I can help",
+    "sv.sub": "Small to mid-sized work that matches what I've learned and built. Scope and timing agreed honestly up front.",
+    "sv.1.t": "Frontend website development",
+    "sv.1.d": "Static and interactive websites built with semantic HTML, modern CSS and vanilla JavaScript.",
+    "sv.2.t": "Responsive website design",
+    "sv.2.d": "Layouts that adapt cleanly to phones, tablets and desktops, with readable type and accessible controls.",
+    "sv.3.t": "Website redesign",
+    "sv.3.d": "Refreshing an existing site's look, structure and mobile experience while keeping its content.",
+    "sv.4.t": "Bug fixing",
+    "sv.4.d": "Tracking down layout issues and JavaScript errors in small web projects, and explaining the fix.",
+    "sv.5.t": "Database design",
+    "sv.5.d": "Planning tables, keys and constraints in SQL Server for a new application.",
+    "sv.6.t": "Database relationships & mapping",
+    "sv.6.d": "ERDs and one-to-many / many-to-many relationships, mapped to code with Entity Framework Core.",
+    "sv.7.t": "Basic web application development",
+    "sv.7.d": "Small ASP.NET Core MVC or Web API applications with CRUD features and authentication.",
+
+    "cv.kicker": "My CV",
+    "cv.title": "Curriculum vitae",
+    "cv.sub": "A grayscale preview of my original CV. The download is the original PDF.",
+    "cv.download": "Download My CV",
+    "cv.view": "View Full CV",
+    "cv.zoom": "Zoom",
+    "cv.back": "Back to Portfolio",
+    "cv.alt": "Page 1 of Hossam Adel's CV",
+
+    "ct.kicker": "Contact",
+    "ct.title": "Let's talk",
+    "ct.sub": "Recruiters, companies and clients — I'd be glad to hear from you.",
+    "ct.email": "Email",
+    "ct.send": "Send email",
+    "ct.copy": "Copy",
+    "ct.copyUser": "Copy username",
+    "ct.wa": "Chat on WhatsApp",
+    "ct.open": "Open profile",
+    "ct.form": "Send a message",
+    "ct.f.name": "Name",
+    "ct.f.email": "Your email",
+    "ct.f.subject": "Subject",
+    "ct.f.message": "Message",
+    "ct.f.note": "This site has no backend, so the form can't send messages by itself. Submitting opens your email app with the message ready to send to me.",
+    "ct.f.submit": "Prepare email",
+    "ct.f.invalid": "Please fill in every field with a valid email address.",
+    "ct.f.ready": "Your email app should open with the message. If it doesn't, email hossam11@gmail.com directly.",
+
+    "toast.copied": "Copied to clipboard",
+    "toast.copyFail": "Couldn't copy — please select and copy manually",
+    "footer.rights": "All rights reserved.",
+
+    "poem": [
+      "If good news has not yet arrived,",
+      "Perhaps divine wisdom has made it wait.",
+      "It will come to you at its appointed time,",
+      "So be patient, even when the road feels empty."
+    ]
+  },
+
+  ar: {
+    "role": "مطوّر Full Stack .NET",
+    "loc": "الفيوم، مصر",
+    "lang.other": "English",
+    "theme.toLight": "الوضع الفاتح",
+    "theme.toDark": "الوضع الداكن",
+    "intro.skip": "تخطٍّ",
+    "veil.skip": "تخطٍّ",
+    "veil.to": "التالي",
+
+    "a11y.skip": "انتقل إلى المحتوى",
+    "a11y.openMenu": "فتح القائمة",
+    "a11y.closeMenu": "إغلاق القائمة",
+    "a11y.collapse": "طيّ أو توسيع الشريط الجانبي",
+    "a11y.theme": "تبديل المظهر",
+    "a11y.lang": "تغيير اللغة",
+    "a11y.photo": "صورة حسام عادل",
+    "a11y.close": "إغلاق",
+
+    "nav.home": "الرئيسية",
+    "nav.about": "نبذة عني",
+    "nav.skills": "المهارات",
+    "nav.projects": "المشاريع",
+    "nav.education": "التعليم",
+    "nav.training": "التدريب",
+    "nav.journey": "رحلتي",
+    "nav.services": "الخدمات",
+    "nav.cv": "سيرتي الذاتية",
+    "nav.contact": "تواصل معي",
+
+    "hero.status": "متاح لوظائف المبتدئين والتدريب",
+    "hero.intro": "مرحبًا، أنا حسام عادل، مطوّر Full Stack .NET شغوف ببناء تطبيقات ويب حديثة، وتطوير أنظمة الواجهة الخلفية، وتصميم قواعد البيانات، وصناعة تجارب رقمية متجاوبة.",
+    "hero.explore": "استعرض المشاريع",
+    "hero.download": "تحميل السيرة الذاتية",
+    "hero.contact": "تواصل معي",
+
+    "about.kicker": "نبذة عني",
+    "about.title": "طالب يبني ويتعلّم باستمرار",
+    "about.p1": "أنا طالب علوم حاسب في الجامعة المصرية للتعلم الإلكتروني الأهلية، وأطمح لأن أكون مطوّر Full Stack .NET. أستمتع بتحويل الأفكار إلى تطبيقات ويب عملية — من تصميم قاعدة البيانات، مرورًا بمنطق الواجهة الخلفية، وصولًا إلى الواجهة التي يستخدمها الناس فعلًا.",
+    "about.p2": "تدرّبت عمليًا على C# وASP.NET Core وEntity Framework Core وSQL Server، إلى جانب HTML وCSS وJavaScript في الواجهة الأمامية. أبحث الآن عن وظيفة Junior Full Stack .NET Developer أو فرصة تدريب أساهم فيها وأتعلّم من مهندسين ذوي خبرة وأواصل التطوّر.",
+    "about.f.loc": "الموقع",
+    "about.f.study": "الدراسة",
+    "about.f.studyV": "بكالوريوس الحاسبات والمعلومات — الفرقة الثالثة",
+    "about.f.goal": "أبحث عن",
+    "about.f.goalV": "وظيفة Junior Full Stack .NET أو تدريب",
+    "about.f.lang": "اللغات",
+    "about.f.langV": "العربية (اللغة الأم) · الإنجليزية (مبتدئ)",
+    "about.c1.t": "تطوير الواجهة الخلفية",
+    "about.c1.d": "بناء واجهات برمجية وتطبيقات MVC باستخدام ASP.NET Core، بطبقات واضحة ومبادئ SOLID.",
+    "about.c2.t": "تصميم قواعد البيانات",
+    "about.c2.d": "تصميم الجداول والعلاقات ومخططات ERD في SQL Server وربطها بالكود عبر EF Core.",
+    "about.c3.t": "تطوير الواجهة الأمامية",
+    "about.c3.d": "واجهات متجاوبة وسهلة الاستخدام بـ HTML وCSS وJavaScript.",
+    "about.c4.t": "تعلّم مستمر",
+    "about.c4.d": "ملتحق حاليًا بمسار Full Stack .NET في مبادرة DEPI، وأطوّر مهاراتي مع كل مشروع.",
+
+    "skills.kicker": "المهارات التقنية",
+    "skills.title": "الأدوات التي أتعلّمها وأبني بها",
+    "skills.sub": "مقسّمة حسب المجال. بلا نسب مئوية — فقط ما درسته واستخدمته في التدريب والمشاريع.",
+    "skills.exposure": "تقنيات تعرّفت عليها أيضًا (مذكورة في سيرتي الذاتية)",
+    "skills.cat.backend": "تطوير الواجهة الخلفية",
+    "skills.cat.frontend": "تطوير الواجهة الأمامية",
+    "skills.cat.database": "قواعد البيانات",
+    "skills.cat.se": "هندسة البرمجيات",
+    "skills.cat.tools": "أدوات التطوير",
+    "skill.responsive": "تصميم المواقع المتجاوبة",
+    "skill.dbdesign": "تصميم قواعد البيانات",
+    "skill.dbrel": "العلاقات بين الجداول",
+    "skill.erd": "مخططات الكيانات والعلاقات (ERD)",
+    "skill.sqlq": "استعلامات SQL",
+    "skill.oop": "البرمجة كائنية التوجّه",
+    "skill.solid": "مبادئ SOLID",
+    "skill.clean": "المعمارية النظيفة",
+    "skill.ps": "حل المشكلات",
+    "skill.testing": "اختبار البرمجيات",
+    "skill.docker": "أساسيات Docker",
+    "skill.rest": "واجهات RESTful",
+    "skill.micro": "أساسيات الخدمات المصغّرة",
+
+    "projects.kicker": "المشاريع",
+    "projects.title": "أعمال قمت ببنائها",
+    "projects.sub": "مشاريع أكاديمية وشخصية. صور الغلاف تصميمات توضيحية وليست لقطات شاشة من التطبيقات.",
+    "projects.filterLabel": "تصفية المشاريع",
+    "filter.all": "الكل",
+    "filter.fullstack": "Full Stack .NET",
+    "filter.frontend": "واجهة أمامية",
+    "type.academic": "مشروع أكاديمي جماعي",
+    "type.contribution": "مساهمة في الواجهة الأمامية",
+    "type.personal": "مشروع شخصي",
+    "p.details": "عرض التفاصيل",
+    "p.github": "GitHub",
+    "p.demo": "عرض مباشر",
+    "p.overview": "نظرة عامة",
+    "p.features": "أهم المميزات",
+    "p.tech": "التقنيات",
+    "p.role": "دوري في المشروع",
+    "p.links": "الروابط",
+    "p.noLinks": "لا يوجد مستودع عام أو نسخة تجريبية مرتبطة بهذا المشروع حتى الآن.",
+    "p.noFeatures": "ستُضاف المميزات التفصيلية عند اكتمال وصف المشروع.",
+    "p.back": "العودة إلى المشاريع",
+    "p.coverNote": "صورة الغلاف تصميم توضيحي وليست لقطة شاشة.",
+    "p.techRepo": "راجع المستودع لمعرفة التقنيات كاملة",
+
+    "edu.kicker": "التعليم",
+    "edu.title": "أين أدرس",
+    "edu.date": "أغسطس 2024 — يوليو 2028 (متوقّع)",
+    "edu.uni": "الجامعة المصرية للتعلم الإلكتروني الأهلية (EELU)",
+    "edu.deg": "بكالوريوس الحاسبات والمعلومات — كلية الحاسبات والمعلومات",
+    "edu.year": "الفرقة الثالثة · قيد الدراسة",
+
+    "tr.kicker": "التدريب والبرامج",
+    "tr.title": "مسارات تدريبية منظّمة",
+    "tr.depi.date": "2026 — حتى الآن",
+    "tr.depi.t": "مبادرة رواد مصر الرقمية (DEPI)",
+    "tr.depi.s": "مسار تطوير Full Stack .NET",
+    "tr.rowad.date": "مسار تدريبي",
+    "tr.rowad.t": "مبادرة Rowad Egypt Digital",
+    "tr.rowad.s": "مسار Full Stack .NET Web Developer — بما في ذلك تطوير مشروع التخرج",
+    "tr.add.date": "مهارات مهنية",
+    "tr.add.t": "تدريبات إضافية",
+    "tr.add.1": "كتابة السيرة الذاتية",
+    "tr.add.2": "الاستعداد للمقابلات",
+    "tr.add.3": "مهارات العمل الحر الاحترافي",
+    "tr.note": "تفاصيل البرامج مأخوذة من سيرتي الذاتية. لا توجد شهادات مدرجة هنا.",
+    "tag.ongoing": "مستمر",
+    "chip.docker": "أساسيات Docker",
+    "chip.dockerB": "أساسيات Docker",
+    "chip.testing": "الاختبارات",
+    "chip.prompt": "هندسة الأوامر (Prompt Engineering)",
+
+    "jr.kicker": "رحلتي",
+    "jr.title": "من أول سطر كود إلى Full Stack",
+    "jr.1.d": "أغسطس 2024",
+    "jr.1.t": "بداية دراسة علوم الحاسب",
+    "jr.1.p": "التحقت بكلية الحاسبات والمعلومات في الجامعة المصرية للتعلم الإلكتروني.",
+    "jr.2.d": "أساسيات الواجهة الأمامية",
+    "jr.2.t": "البناء للويب",
+    "jr.2.p": "تعلّمت HTML وCSS وJavaScript ونشرت مشاريع واجهة أمامية على GitHub Pages.",
+    "jr.3.d": "Rowad Egypt Digital",
+    "jr.3.t": "الانتقال إلى Full Stack مع .NET",
+    "jr.3.p": "تدرّبت على C# وASP.NET Core وMVC وWeb API وSQL Server، وعملت على مشروع تخرج.",
+    "jr.4.d": "مشروع أكاديمي جماعي",
+    "jr.4.t": "نظام إدارة الموارد البشرية",
+    "jr.4.p": "بنيت منصة ويب للموارد البشرية باستخدام ASP.NET Core MVC وEF Core وASP.NET Core Identity.",
+    "jr.5.d": "2026 — حتى الآن",
+    "jr.5.t": "مسار Full Stack .NET في DEPI",
+    "jr.5.p": "تعميق مهارات الواجهة الخلفية وقواعد البيانات والواجهة الأمامية ضمن برنامج وطني منظّم.",
+    "jr.6.d": "الخطوة القادمة",
+    "jr.6.t": "أول وظيفة احترافية",
+    "jr.6.p": "أبحث عن وظيفة Junior Full Stack .NET Developer أو فرصة تدريب.",
+
+    "sv.kicker": "الخدمات",
+    "sv.title": "كيف يمكنني المساعدة",
+    "sv.sub": "أعمال صغيرة ومتوسطة تناسب ما تعلّمته وبنيته. نتّفق على النطاق والمدة بوضوح من البداية.",
+    "sv.1.t": "تطوير واجهات المواقع",
+    "sv.1.d": "مواقع ثابتة وتفاعلية بـ HTML دلالي وCSS حديث وJavaScript.",
+    "sv.2.t": "تصميم مواقع متجاوبة",
+    "sv.2.d": "تخطيطات تتكيّف بسلاسة مع الهاتف والتابلت والكمبيوتر، بخطوط مقروءة وعناصر سهلة الاستخدام.",
+    "sv.3.t": "إعادة تصميم المواقع",
+    "sv.3.d": "تجديد شكل الموقع وبنيته وتجربته على الهاتف مع الحفاظ على محتواه.",
+    "sv.4.t": "إصلاح الأخطاء",
+    "sv.4.d": "تتبّع مشاكل التنسيق وأخطاء JavaScript في مشاريع الويب الصغيرة وشرح طريقة الإصلاح.",
+    "sv.5.t": "تصميم قواعد البيانات",
+    "sv.5.d": "تخطيط الجداول والمفاتيح والقيود في SQL Server لتطبيق جديد.",
+    "sv.6.t": "علاقات قواعد البيانات وربطها",
+    "sv.6.d": "مخططات ERD وعلاقات واحد لمتعدد ومتعدد لمتعدد، وربطها بالكود عبر Entity Framework Core.",
+    "sv.7.t": "تطوير تطبيقات ويب أساسية",
+    "sv.7.d": "تطبيقات ASP.NET Core MVC أو Web API صغيرة بعمليات CRUD وتسجيل دخول.",
+
+    "cv.kicker": "سيرتي الذاتية",
+    "cv.title": "السيرة الذاتية",
+    "cv.sub": "معاينة بالأبيض والأسود لسيرتي الذاتية الأصلية. ملف التحميل هو ملف PDF الأصلي.",
+    "cv.download": "تحميل سيرتي الذاتية",
+    "cv.view": "عرض السيرة كاملة",
+    "cv.zoom": "تكبير",
+    "cv.back": "العودة إلى الموقع",
+    "cv.alt": "الصفحة الأولى من السيرة الذاتية لحسام عادل",
+
+    "ct.kicker": "تواصل معي",
+    "ct.title": "لنتحدّث",
+    "ct.sub": "مسؤولو التوظيف والشركات والعملاء — يسعدني تواصلكم.",
+    "ct.email": "البريد الإلكتروني",
+    "ct.send": "إرسال بريد",
+    "ct.copy": "نسخ",
+    "ct.copyUser": "نسخ اسم المستخدم",
+    "ct.wa": "محادثة واتساب",
+    "ct.open": "فتح الحساب",
+    "ct.form": "أرسل رسالة",
+    "ct.f.name": "الاسم",
+    "ct.f.email": "بريدك الإلكتروني",
+    "ct.f.subject": "الموضوع",
+    "ct.f.message": "الرسالة",
+    "ct.f.note": "هذا الموقع بلا خادم، لذلك لا يرسل النموذج الرسائل بنفسه. عند الإرسال سيفتح تطبيق البريد لديك والرسالة جاهزة للإرسال إليّ.",
+    "ct.f.submit": "تجهيز البريد",
+    "ct.f.invalid": "من فضلك املأ كل الحقول وأدخل بريدًا إلكترونيًا صحيحًا.",
+    "ct.f.ready": "سيفتح تطبيق البريد لديك ومعه الرسالة. إن لم يفتح، راسلني مباشرة على hossam11@gmail.com.",
+
+    "toast.copied": "تم النسخ",
+    "toast.copyFail": "تعذّر النسخ — يُرجى التحديد والنسخ يدويًا",
+    "footer.rights": "جميع الحقوق محفوظة.",
+
+    /* Original poem — preserved exactly as provided */
+    "poem": [
+      "وإذا البشائر لم تحِن أوقاتها",
+      "فلِحكمةٍ عند الإله تأخرتْ",
+      "سيسوقها في حينها فاصبرلها",
+      "حتى وإن ضاقت عليك وأقفرتْ"
+    ]
+  }
+};
+
+/* ===== theme.js ===== */
+/* =========================================================
+   Theme switcher — dark (default) / light, saved in localStorage
+   ========================================================= */
+(function () {
+  const KEY = 'ha-theme';
+  const root = document.documentElement;
+
+  function get() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
+
+  function updateLabels() {
+    const next = get() === 'dark' ? 'theme.toLight' : 'theme.toDark';
+    document.querySelectorAll('.theme-label').forEach(el => { el.textContent = window.App.t(next); });
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = get() === 'dark' ? '#060b1a' : '#f4f7fc';
+  }
+
+  function set(theme) {
+    root.classList.add('theme-anim');
+    root.setAttribute('data-theme', theme);
+    try { localStorage.setItem(KEY, theme); } catch (e) { /* storage unavailable */ }
+    updateLabels();
+    setTimeout(() => root.classList.remove('theme-anim'), 450);
+  }
+
+  function init() {
+    document.addEventListener('click', e => {
+      if (e.target.closest('[data-action="theme"]')) set(get() === 'dark' ? 'light' : 'dark');
+    });
+    updateLabels();
+  }
+
+  window.Theme = { init, get, set, updateLabels };
+})();
+
+/* ===== projects.js ===== */
+/* =========================================================
+   Projects, skills & services — data + rendering
+   To change a project: edit its entry below. Images live in
+   assets/images/projects/<id>.jpg and project-icons/<id>.svg
+   repo / demo: set to null unless the link is verified.
+   ========================================================= */
+(function () {
+  const GH = 'https://github.com/hossam-adel1/';
+  const PAGES = 'https://hossam-adel1.github.io/';
+
+  const PROJECTS = [
+    {
+      id: 'hr-management', cat: 'fullstack', type: 'academic',
+      name: { en: 'HR Management System', ar: 'نظام إدارة الموارد البشرية' },
+      short: {
+        en: 'Web-based HR platform for employees, departments, attendance, leave, payroll and reports.',
+        ar: 'منصة ويب للموارد البشرية لإدارة الموظفين والأقسام والحضور والإجازات والرواتب والتقارير.'
+      },
+      overview: {
+        en: 'A Human Resources Management System built as a team academic project and capstone. It brings the everyday HR work of an organisation — employees, departments, attendance, leave, payroll and reporting — into one web application with role-based access.',
+        ar: 'نظام لإدارة الموارد البشرية تم بناؤه كمشروع أكاديمي جماعي ومشروع تخرج. يجمع أعمال الموارد البشرية اليومية في المؤسسة — الموظفين والأقسام والحضور والإجازات والرواتب والتقارير — في تطبيق ويب واحد مع صلاحيات حسب الدور.'
+      },
+      features: {
+        en: ['Employee management', 'Department management', 'Attendance management', 'Leave requests', 'Payroll', 'Reports', 'Authentication and role-based authorization with ASP.NET Core Identity', 'Business rules structured with SOLID principles and ViewModels'],
+        ar: ['إدارة الموظفين', 'إدارة الأقسام', 'إدارة الحضور والانصراف', 'طلبات الإجازات', 'الرواتب', 'التقارير', 'تسجيل الدخول والصلاحيات حسب الدور باستخدام ASP.NET Core Identity', 'قواعد العمل منظّمة وفق مبادئ SOLID وViewModels']
+      },
+      tech: ['C#', '.NET 8', 'ASP.NET Core MVC', 'Entity Framework Core (Code First)', 'SQL Server', 'ASP.NET Core Identity', 'HTML', 'CSS', 'JavaScript', 'Bootstrap'],
+      role: {
+        en: 'Developed as part of a team academic project (capstone) using ASP.NET Core MVC, Entity Framework Core (Code First) and SQL Server.',
+        ar: 'شاركت في تطويره ضمن فريق كمشروع أكاديمي (مشروع تخرج) باستخدام ASP.NET Core MVC وEntity Framework Core (Code First) وSQL Server.'
+      },
+      repo: null, demo: null
+    },
+    {
+      id: 'smart-health', cat: 'frontend', type: 'contribution',
+      name: { en: 'Smart Health Platform', ar: 'منصة Smart Health الصحية' },
+      short: {
+        en: 'Frontend for a smart obesity and health management platform: dashboards, weight tracking and nutrition.',
+        ar: 'واجهة أمامية لمنصة ذكية لإدارة السمنة والصحة: لوحات متابعة وتتبّع الوزن والتغذية.'
+      },
+      overview: {
+        en: 'A Smart Obesity and Health Management Platform concept focused on health management, weight tracking, nutrition and user-friendly health dashboards. My part was the frontend.',
+        ar: 'فكرة منصة ذكية لإدارة السمنة والصحة تركّز على إدارة الصحة وتتبّع الوزن والتغذية ولوحات متابعة صحية سهلة الاستخدام. كان دوري في الواجهة الأمامية.'
+      },
+      features: {
+        en: ['Health-related dashboards and user interfaces', 'Interfaces for weight tracking and nutrition', 'Responsive layouts with a focus on user experience'],
+        ar: ['لوحات متابعة وواجهات مستخدم صحية', 'واجهات لتتبّع الوزن والتغذية', 'تخطيطات متجاوبة مع التركيز على تجربة المستخدم']
+      },
+      tech: ['HTML5', 'CSS3', 'Vanilla JavaScript'],
+      role: {
+        en: 'Frontend development only, with HTML5, CSS3 and vanilla JavaScript. I did not build an AI backend or a medical diagnosis engine.',
+        ar: 'تطوير الواجهة الأمامية فقط باستخدام HTML5 وCSS3 وJavaScript. لم أقم ببناء خادم ذكاء اصطناعي أو نظام تشخيص طبي.'
+      },
+      repo: null, demo: null
+    },
+    {
+      id: 'smart-gym-coach', cat: 'frontend', type: 'personal',
+      name: { en: 'Smart Gym Coach', ar: 'Smart Gym Coach — مدرّب الجيم الذكي' },
+      short: {
+        en: 'Fitness companion site for workouts, body metrics, nutrition logging and progress.',
+        ar: 'موقع رفيق للياقة لتنظيم التمارين وقياسات الجسم وتسجيل التغذية ومتابعة التقدّم.'
+      },
+      overview: {
+        en: 'A fitness and gym-coaching website: a landing page plus separate pages for each feature, covering workout guidance, fitness metrics, nutrition and progress. It is a frontend project — its contact form is a demo that does not send data.',
+        ar: 'موقع للياقة البدنية والتدريب: صفحة رئيسية وصفحات منفصلة لكل ميزة، تغطي إرشادات التمارين وقياسات اللياقة والتغذية والتقدّم. مشروع واجهة أمامية — ونموذج التواصل فيه تجريبي لا يرسل بيانات.'
+      },
+      features: {
+        en: ['Fitness metrics', 'Personalized workout planner', 'Nutrition tracking', 'Progress analytics', 'Personal profile', 'Dashboard overview', 'Demo contact form (no data sent)'],
+        ar: ['قياسات اللياقة', 'مخطِّط تمارين شخصي', 'تتبّع التغذية', 'تحليلات التقدّم', 'الملف الشخصي', 'لوحة متابعة', 'نموذج تواصل تجريبي (لا يرسل بيانات)']
+      },
+      tech: ['HTML', 'CSS', 'Vanilla JavaScript', 'GitHub Pages'],
+      role: { en: 'Personal project — designed and built the frontend.', ar: 'مشروع شخصي — صمّمت وبنيت الواجهة الأمامية.' },
+      repo: GH + 'smart-GYM-coach', demo: PAGES + 'smart-GYM-coach/'
+    },
+    {
+      id: 'techxpress', cat: 'frontend', type: 'personal',
+      name: { en: 'TechXpress', ar: 'TechXpress' },
+      short: {
+        en: 'Frontend demo of an electronics store with product filters, sorting and a cart.',
+        ar: 'نسخة تجريبية لواجهة متجر إلكترونيات مع فلترة المنتجات وترتيبها وسلة مشتريات.'
+      },
+      overview: {
+        en: 'A frontend demo of an electronics e-commerce store. Visitors browse products by category, filter and sort them, and manage a cart. The site states clearly that it is a demo with no real payments or accounts.',
+        ar: 'نسخة تجريبية لواجهة متجر إلكترونيات. يتصفّح الزائر المنتجات حسب الفئة ويفلترها ويرتّبها ويدير سلة المشتريات. يوضّح الموقع أنه تجريبي بلا مدفوعات أو حسابات حقيقية.'
+      },
+      features: {
+        en: ['Category navigation: laptops, smartphones, cameras, accessories, deals', 'Product grid with price range, sorting and a deals-only filter', 'Shopping cart', 'Login / registration and customer profile pages', 'New arrivals and promotion sections', 'Demo-only newsletter signup'],
+        ar: ['تصفّح حسب الفئة: لابتوب، هواتف، كاميرات، إكسسوارات، عروض', 'شبكة منتجات مع نطاق سعر وترتيب وفلتر للعروض فقط', 'سلة المشتريات', 'صفحات تسجيل الدخول والتسجيل وملف العميل', 'أقسام الوافد الجديد والعروض', 'اشتراك تجريبي في النشرة البريدية']
+      },
+      tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      role: { en: 'Personal project — built the multi-page frontend.', ar: 'مشروع شخصي — بنيت الواجهة الأمامية متعددة الصفحات.' },
+      repo: GH + 'techxpress', demo: PAGES + 'techxpress/'
+    },
+    {
+      id: 'foodhup', cat: 'frontend', type: 'personal',
+      name: { en: 'FoodHup', ar: 'FoodHup' },
+      short: {
+        en: 'Single-page restaurant website with a browsable menu, ordering steps and delivery info.',
+        ar: 'موقع مطعم من صفحة واحدة مع قائمة طعام قابلة للتصفّح وخطوات الطلب ومعلومات التوصيل.'
+      },
+      overview: {
+        en: 'A restaurant website for food delivery and dine-in, built as a single page. It presents the menu, explains how ordering works, and lists opening hours, delivery details and contact information.',
+        ar: 'موقع مطعم للتوصيل وتناول الطعام في المكان، مبني كصفحة واحدة. يعرض قائمة الطعام ويشرح طريقة الطلب ويعرض مواعيد العمل وتفاصيل التوصيل ومعلومات التواصل.'
+      },
+      features: {
+        en: ['Menu category filter and search', 'Popular dishes preview', 'Promo-code banner', '“How it works” in three steps', 'About section with a book-a-table link', 'Opening hours, delivery details and contact', 'Newsletter signup'],
+        ar: ['فلترة قائمة الطعام حسب الفئة والبحث', 'عرض الأطباق الأكثر طلبًا', 'شريط كود خصم', 'طريقة الطلب في ثلاث خطوات', 'قسم «عنّا» مع رابط حجز طاولة', 'مواعيد العمل وتفاصيل التوصيل والتواصل', 'الاشتراك في النشرة البريدية']
+      },
+      tech: ['HTML', 'CSS', 'JavaScript', 'GitHub Pages'],
+      role: { en: 'Personal project — designed and built the site.', ar: 'مشروع شخصي — صمّمت وبنيت الموقع.' },
+      repo: GH + 'foodhup', demo: PAGES + 'foodhup/'
+    },
+    {
+      id: 'eduhup', cat: 'frontend', type: 'personal',
+      name: { en: 'EduHup', ar: 'EduHup' },
+      short: {
+        en: 'Six-page frontend prototype of an online learning marketplace with course filters and progress.',
+        ar: 'نموذج أولي من ست صفحات لمنصة تعليم إلكتروني مع فلترة الدورات ومتابعة التقدّم.'
+      },
+      overview: {
+        en: 'A six-page frontend prototype of an online learning marketplace for courses, progress tracking and enrolments. Courses, enrolments, progress and orders are stored only in the browser — there is no real authentication, payment or video upload.',
+        ar: 'نموذج أولي للواجهة الأمامية من ست صفحات لمنصة تعليم إلكتروني للدورات ومتابعة التقدّم والتسجيل. تُحفظ الدورات والتسجيلات والتقدّم والطلبات في المتصفح فقط — بلا تسجيل دخول أو دفع أو رفع فيديو حقيقي.'
+      },
+      features: {
+        en: ['Course catalogue with search, category, level, price and sort filters', 'Featured and popular courses', 'Browse by category', 'Top instructors and a become-an-instructor section', 'Sample progress card with quiz score and certificate status', 'Enrolments and progress saved in the browser'],
+        ar: ['كتالوج دورات مع بحث وفلترة حسب الفئة والمستوى والسعر والترتيب', 'دورات مميزة والأكثر شعبية', 'التصفّح حسب الفئة', 'أفضل المدرّبين وقسم «انضم كمدرّب»', 'بطاقة تقدّم نموذجية بدرجة الاختبار وحالة الشهادة', 'حفظ التسجيلات والتقدّم في المتصفح']
+      },
+      tech: ['HTML', 'CSS', 'JavaScript', 'Browser storage', 'GitHub Pages'],
+      role: { en: 'Personal project — built the frontend prototype.', ar: 'مشروع شخصي — بنيت النموذج الأولي للواجهة الأمامية.' },
+      repo: GH + 'eduhup', demo: PAGES + 'eduhup/'
+    },
+    {
+      id: 'taskflow', cat: 'frontend', type: 'personal',
+      name: { en: 'TaskFlow', ar: 'TaskFlow' },
+      short: {
+        en: 'Project-management dashboard prototype with Kanban boards, timeline and team views.',
+        ar: 'نموذج أولي للوحة إدارة مشاريع مع لوحات Kanban وجدول زمني وعرض للفرق.'
+      },
+      overview: {
+        en: 'A frontend prototype of a task and project-management dashboard. Data is kept in the browser’s local storage, so there is no server, authentication, email or cross-device sync.',
+        ar: 'نموذج أولي للواجهة الأمامية للوحة إدارة المهام والمشاريع. تُحفظ البيانات في التخزين المحلي للمتصفح، لذا لا يوجد خادم أو تسجيل دخول أو بريد أو مزامنة بين الأجهزة.'
+      },
+      features: {
+        en: ['Overview dashboard: active projects, tasks, completed and overdue', 'Kanban board', 'Timeline view', 'Workspace & teams', 'Activity & notifications', 'Admin settings', 'Create project / task and invite dialogs', 'Global search shortcut (Ctrl / ⌘ + K)'],
+        ar: ['لوحة نظرة عامة: المشاريع النشطة والمهام والمكتملة والمتأخرة', 'لوحة Kanban', 'عرض الجدول الزمني', 'مساحة العمل والفرق', 'النشاط والإشعارات', 'إعدادات المسؤول', 'نوافذ إنشاء مشروع / مهمة ودعوة عضو', 'اختصار بحث شامل (Ctrl / ⌘ + K)']
+      },
+      tech: ['HTML', 'CSS', 'JavaScript', 'localStorage', 'GitHub Pages'],
+      role: { en: 'Personal project — built the multi-page prototype.', ar: 'مشروع شخصي — بنيت النموذج الأولي متعدد الصفحات.' },
+      repo: GH + 'taskflow', demo: PAGES + 'taskflow/'
+    },
+    {
+      id: 'medicare', cat: 'frontend', type: 'personal',
+      name: { en: 'Medicare', ar: 'Medicare' },
+      short: {
+        en: 'Healthcare web app for clinic services, doctor profiles and appointments.',
+        ar: 'تطبيق ويب للرعاية الصحية لخدمات العيادة وملفات الأطباء والمواعيد.'
+      },
+      overview: {
+        en: 'A healthcare-related web project for clinic services, doctor profiles and appointments, as described in its repository. A fuller write-up will be added later.',
+        ar: 'مشروع ويب في مجال الرعاية الصحية لخدمات العيادة وملفات الأطباء والمواعيد، كما هو موصوف في مستودعه. سيُضاف وصف أكمل لاحقًا.'
+      },
+      features: null,
+      tech: null,
+      role: { en: 'Personal project.', ar: 'مشروع شخصي.' },
+      repo: GH + 'medicare1', demo: null
+    }
+  ];
+
+  const SKILLS = [
+    { k: 'backend', icon: 'i-layers', items: ['C#', '.NET', 'ASP.NET Core', 'ASP.NET Core Web API', 'ASP.NET MVC', 'Entity Framework Core', 'LINQ', '@skill.rest'] },
+    { k: 'frontend', icon: 'i-monitor', items: ['HTML5', 'CSS3', 'JavaScript', '@skill.responsive', 'Bootstrap'] },
+    { k: 'database', icon: 'i-db', items: ['SQL Server', '@skill.dbdesign', '@skill.dbrel', '@skill.erd', '@skill.sqlq'] },
+    { k: 'se', icon: 'i-code', items: ['@skill.oop', '@skill.solid', '@skill.clean', '@skill.ps', '@skill.testing'] },
+    { k: 'tools', icon: 'i-tool', items: ['Visual Studio', 'Visual Studio Code', 'Git', 'GitHub', 'Postman', 'Swagger', '@skill.docker'] }
+  ];
+  const EXPOSURE = ['TypeScript', 'Dapper', 'Tailwind CSS', 'Angular', 'React', 'Blazor', 'MySQL', 'PostgreSQL', 'xUnit', 'NUnit', 'IIS', '@skill.micro'];
+
+  const SERVICES = [
+    ['i-monitor', 1], ['i-phone', 2], ['i-refresh', 3], ['i-bug', 4], ['i-db', 5], ['i-link', 6], ['i-layers', 7]
+  ];
+
+  const FILTERS = ['all', 'fullstack', 'frontend'];
+  let current = 'all';
+  let lastTrigger = null;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const T = k => window.App.t(k);
+  const L = o => o[window.App.lang] || o.en;
+  const label = s => s.startsWith('@') ? T(s.slice(1)) : s;
+
+  function renderSkills() {
+    document.getElementById('skillsGrid').innerHTML = SKILLS.map(g => `
+      <article class="glass skillcard reveal">
+        <header><svg><use href="#${g.icon}"/></svg><h3>${esc(T('skills.cat.' + g.k))}</h3></header>
+        <ul class="chips">${g.items.map(i => `<li>${esc(label(i))}</li>`).join('')}</ul>
+      </article>`).join('');
+    document.getElementById('exposureList').innerHTML = EXPOSURE.map(i => `<li>${esc(label(i))}</li>`).join('');
+  }
+
+  function renderServices() {
+    document.getElementById('servicesGrid').innerHTML = SERVICES.map(([ic, n]) => `
+      <article class="glass service reveal">
+        <span class="service__ic"><svg><use href="#${ic}"/></svg></span>
+        <h3>${esc(T('sv.' + n + '.t'))}</h3>
+        <p>${esc(T('sv.' + n + '.d'))}</p>
+      </article>`).join('');
+  }
+
+  function linkBtns(p, small) {
+    const cls = small ? 'btn btn--sm btn--ghost' : 'btn btn--ghost';
+    let h = '';
+    if (p.repo) h += `<a class="${cls}" href="${p.repo}" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg><span>${esc(T('p.github'))}</span></a>`;
+    if (p.demo) h += `<a class="${cls}" href="${p.demo}" target="_blank" rel="noopener"><svg><use href="#i-external"/></svg><span>${esc(T('p.demo'))}</span></a>`;
+    return h;
+  }
+
+  function renderFilters() {
+    document.getElementById('filters').innerHTML = FILTERS.map(f =>
+      `<button type="button" class="filter${f === current ? ' is-active' : ''}" data-filter="${f}" aria-pressed="${f === current}">${esc(T('filter.' + f))}</button>`).join('');
+  }
+
+  function renderGrid() {
+    const list = PROJECTS.filter(p => current === 'all' || p.cat === current);
+    document.getElementById('projectGrid').innerHTML = list.map(p => `
+      <article class="pcard reveal" data-id="${p.id}">
+        <div class="pcard__media">
+          <img src="assets/images/projects/${p.id}.jpg" alt="${esc(L(p.name))} — ${esc(T('p.coverNote'))}" loading="lazy" width="1600" height="900">
+          <img class="pcard__icon" src="assets/images/project-icons/${p.id}.svg" alt="" width="56" height="56">
+        </div>
+        <div class="pcard__body">
+          <p class="pcard__meta"><span class="tag">${esc(T('filter.' + p.cat))}</span><span>${esc(T('type.' + p.type))}</span></p>
+          <h3>${esc(L(p.name))}</h3>
+          <p>${esc(L(p.short))}</p>
+          <ul class="chips chips--sm">${(p.tech || []).slice(0, 4).map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+          <div class="pcard__actions">
+            <button class="btn btn--sm btn--primary" type="button" data-details="${p.id}"><span>${esc(T('p.details'))}</span></button>
+            ${linkBtns(p, true)}
+          </div>
+        </div>
+      </article>`).join('');
+  }
+
+  function openModal(id, trigger) {
+    const p = PROJECTS.find(x => x.id === id);
+    if (!p) return;
+    lastTrigger = trigger || null;
+    const feats = L(p.features || { en: null, ar: null });
+    const links = linkBtns(p, false);
+    document.getElementById('pmBody').innerHTML = `
+      <figure class="pm__cover">
+        <img src="assets/images/projects/${p.id}.jpg" alt="${esc(L(p.name))}" width="1600" height="900">
+        <figcaption>${esc(T('p.coverNote'))}</figcaption>
+      </figure>
+      <div class="pm__head">
+        <img src="assets/images/project-icons/${p.id}.svg" alt="" width="64" height="64">
+        <div>
+          <p class="pcard__meta"><span class="tag">${esc(T('filter.' + p.cat))}</span><span>${esc(T('type.' + p.type))}</span></p>
+          <h2 id="pmTitle">${esc(L(p.name))}</h2>
+        </div>
+      </div>
+      <div class="pm__grid">
+        <section><h3>${esc(T('p.overview'))}</h3><p>${esc(L(p.overview))}</p>
+          <h3>${esc(T('p.features'))}</h3>
+          ${feats ? `<ul class="ticks">${feats.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : `<p class="muted">${esc(T('p.noFeatures'))}</p>`}
+        </section>
+        <aside>
+          <h3>${esc(T('p.tech'))}</h3>
+          ${p.tech ? `<ul class="chips">${p.tech.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="muted">${esc(T('p.techRepo'))}</p>`}
+          <h3>${esc(T('p.role'))}</h3><p>${esc(L(p.role))}</p>
+          <h3>${esc(T('p.links'))}</h3>
+          ${links ? `<div class="pm__links">${links}</div>` : `<p class="muted">${esc(T('p.noLinks'))}</p>`}
+        </aside>
+      </div>
+      <button class="btn btn--ghost pm__back" type="button" data-close><svg class="flip-back"><use href="#i-arrow"/></svg><span>${esc(T('p.back'))}</span></button>`;
+    const m = document.getElementById('projectModal');
+    m.hidden = false;
+    m.dataset.id = id;
+    document.body.classList.add('lock');
+    requestAnimationFrame(() => { m.classList.add('is-open'); m.querySelector('.modal__panel').focus(); });
+  }
+
+  function closeModal() {
+    const m = document.getElementById('projectModal');
+    if (m.hidden) return;
+    m.classList.remove('is-open');
+    delete m.dataset.id;
+    document.body.classList.remove('lock');
+    setTimeout(() => { m.hidden = true; }, 250);
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+  }
+
+  function render() {
+    renderSkills(); renderServices(); renderFilters(); renderGrid();
+    const m = document.getElementById('projectModal');
+    if (!m.hidden && m.dataset.id) openModal(m.dataset.id, lastTrigger);
+    window.App.observeReveal && window.App.observeReveal();
+  }
+
+  function init() {
+    document.getElementById('filters').addEventListener('click', e => {
+      const b = e.target.closest('[data-filter]');
+      if (!b) return;
+      current = b.dataset.filter;
+      renderFilters(); renderGrid();
+      window.App.observeReveal && window.App.observeReveal();
+    });
+    document.getElementById('projectGrid').addEventListener('click', e => {
+      const b = e.target.closest('[data-details]');
+      if (b) openModal(b.dataset.details, b);
+    });
+    const m = document.getElementById('projectModal');
+    m.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeModal(); });
+    document.addEventListener('keydown', e => {
+      if (m.hidden) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Tab') { /* keep focus inside the dialog */
+        const f = [...m.querySelectorAll('a[href],button:not([disabled])')];
+        if (!f.length) return;
+        const first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+  }
+
+  window.Projects = { init, render, close: closeModal, list: PROJECTS };
+})();
+
+/* ===== navigation.js ===== */
+/* =========================================================
+   Navigation — section views, cinematic poem transitions,
+   collapsible sidebar and mobile drawer
+   ========================================================= */
+(function () {
+  const VIEWS = ['home', 'about', 'skills', 'projects', 'education', 'training', 'journey', 'services', 'cv', 'contact'];
+  const body = document.body;
+  const veil = document.getElementById('veil');
+  const poemEl = document.getElementById('poem');
+  const destEl = document.getElementById('veilDest');
+  const mqMobile = window.matchMedia('(max-width: 900px)');
+  const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* Transition timing (ms). Lines appear one by one, then the page is revealed. */
+  const TIMING = { in: 380, line: 300, hold: 1500, out: 520 };
+
+  let current = null;
+  let busy = false;
+  let pending = null;
+  let timers = [];
+
+  const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function viewFromHash() {
+    const h = (location.hash || '').replace('#', '');
+    return VIEWS.includes(h) ? h : null;
+  }
+
+  function setActive(id) {
+    document.querySelectorAll('[data-view]').forEach(s => {
+      const on = s.id === id;
+      s.classList.toggle('is-active', on);
+      s.hidden = !on;
+    });
+    document.querySelectorAll('#navList a').forEach(a => {
+      const on = a.dataset.nav === id;
+      a.classList.toggle('is-active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    current = id;
+    window.scrollTo(0, 0);
+    window.App && window.App.observeReveal && window.App.observeReveal();
+  }
+
+  function renderPoem() {
+    const lines = window.App.t('poem');
+    poemEl.setAttribute('lang', window.App.lang);
+    poemEl.setAttribute('dir', window.App.lang === 'ar' ? 'rtl' : 'ltr');
+    poemEl.innerHTML = lines.map((l, i) =>
+      `<span class="poem__line" style="--i:${i}">${l.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join('');
+  }
+
+  function finish(id) {
+    clearTimers();
+    if (current !== id) setActive(id);
+    veil.classList.remove('is-on', 'is-lines');
+    veil.classList.add('is-out');
+    later(() => {
+      veil.classList.remove('is-out');
+      veil.setAttribute('aria-hidden', 'true');
+      busy = false;
+      document.getElementById('main').focus({ preventScroll: true });
+      if (pending && pending !== current) { const p = pending; pending = null; go(p); }
+      else pending = null;
+    }, TIMING.out);
+  }
+
+  function go(id, opts) {
+    if (!VIEWS.includes(id)) return;
+    closeDrawer();
+    if (window.Projects) window.Projects.close();
+    if (busy) { pending = id; return; }
+    if (id === current) { window.scrollTo({ top: 0, behavior: mqReduce.matches ? 'auto' : 'smooth' }); return; }
+    if (opts && opts.instant) { setActive(id); return; }
+
+    busy = true;
+    renderPoem();
+    destEl.textContent = window.App.t('nav.' + id);
+    veil.setAttribute('aria-hidden', 'false');
+    veil.classList.remove('is-out');
+    void veil.offsetWidth; /* restart animations */
+    veil.classList.add('is-on');
+    later(() => { veil.classList.add('is-lines'); setActive(id); }, TIMING.in);
+    const total = TIMING.in + TIMING.line * 4 + TIMING.hold;
+    veil.dataset.target = id;
+    later(() => finish(id), total);
+  }
+
+  function skip() { if (busy) finish(veil.dataset.target || current); }
+
+  /* ---------- Sidebar ---------- */
+  const sidebar = document.getElementById('sidebar');
+  const openBtn = document.getElementById('drawerOpen');
+
+  function openDrawer() {
+    body.classList.add('drawer-open');
+    openBtn.setAttribute('aria-expanded', 'true');
+    const first = sidebar.querySelector('#navList a');
+    if (first) setTimeout(() => first.focus(), 60);
+  }
+  function closeDrawer() {
+    if (!body.classList.contains('drawer-open')) return;
+    body.classList.remove('drawer-open');
+    openBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  function setCollapsed(on) {
+    body.classList.toggle('sb-collapsed', on);
+    document.getElementById('collapseBtn').setAttribute('aria-expanded', String(!on));
+    try { localStorage.setItem('ha-sidebar', on ? 'collapsed' : 'expanded'); } catch (e) { }
+  }
+
+  function init() {
+    try { if (localStorage.getItem('ha-sidebar') === 'collapsed') setCollapsed(true); } catch (e) { }
+
+    document.getElementById('collapseBtn').addEventListener('click', () => setCollapsed(!body.classList.contains('sb-collapsed')));
+    openBtn.addEventListener('click', openDrawer);
+    document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+    document.getElementById('scrim').addEventListener('click', closeDrawer);
+    mqMobile.addEventListener && mqMobile.addEventListener('change', closeDrawer);
+
+    /* Every in-page link to a view goes through the transition */
+    document.addEventListener('click', e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!VIEWS.includes(id)) return;
+      e.preventDefault();
+      if (id !== current && location.hash !== '#' + id) {
+        try { history.pushState(null, '', '#' + id); } catch (err) { location.hash = id; return; }
+      }
+      go(id);
+    });
+    window.addEventListener('popstate', () => go(viewFromHash() || 'home'));
+    window.addEventListener('hashchange', () => { const v = viewFromHash(); if (v && v !== current) go(v); });
+
+    veil.querySelector('.veil__skip').addEventListener('click', skip);
+    veil.addEventListener('click', e => { if (!e.target.closest('.veil__skip')) skip(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { if (busy) skip(); else closeDrawer(); }
+    });
+
+    setActive(viewFromHash() || 'home');
+  }
+
+  window.Nav = { init, go, renderPoem, get current() { return current; } };
+})();
+
+/* ===== main.js ===== */
+/* =========================================================
+   Main — app core, language switching, intro, particles,
+   contact actions, scroll reveal
+   ========================================================= */
+(function () {
+  /* ---------- Configuration ---------- */
+  const CONFIG = {
+    email: 'hossam11@gmail.com',
+    whatsappUsername: '@Hossam_Adel_Allhipy',
+    /* Paste a verified WhatsApp link here (e.g. https://wa.me/20XXXXXXXXXX) to show the
+       "Chat on WhatsApp" button. Left empty on purpose: no number is invented. */
+    whatsappUrl: ''
+  };
+
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* ---------- i18n core ---------- */
+  const App = {
+    lang: root.lang === 'ar' ? 'ar' : 'en',
+    t(key) {
+      const d = window.I18N[App.lang] || window.I18N.en;
+      return d[key] !== undefined ? d[key] : (window.I18N.en[key] !== undefined ? window.I18N.en[key] : key);
+    }
+  };
+  window.App = App;
+
+  function applyLang() {
+    const ar = App.lang === 'ar';
+    root.lang = App.lang;
+    root.dir = ar ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = App.t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(el => {
+      el.dataset.i18nAttr.split(';').forEach(pair => {
+        const [attr, key] = pair.split(':');
+        if (attr && key) el.setAttribute(attr.trim(), App.t(key.trim()));
+      });
+    });
+    /* Tooltips for the collapsed sidebar */
+    document.querySelectorAll('#navList a').forEach(a => { a.dataset.tip = a.querySelector('span').textContent; });
+    document.title = ar ? 'حسام عادل — مطوّر Full Stack .NET' : 'Hossam Adel — Full Stack .NET Developer';
+    window.Theme && window.Theme.updateLabels();
+    window.Projects && window.Projects.render();
+  }
+
+  function setLang(l) {
+    App.lang = l;
+    try { localStorage.setItem('ha-lang', l); } catch (e) { }
+    applyLang();
+  }
+
+  /* ---------- Toast ---------- */
+  let toastTimer;
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('is-on'), 2400);
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast(App.t('toast.copied'));
+    } catch (e) {
+      /* Fallback for browsers without the async clipboard API */
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      ta.remove();
+      toast(App.t(ok ? 'toast.copied' : 'toast.copyFail'));
+    }
+  }
+
+  /* ---------- Scroll reveal ---------- */
+  let revealObs = null;
+  App.observeReveal = function () {
+    const els = document.querySelectorAll('.view.is-active .reveal:not(.is-in)');
+    if (reduce.matches || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('is-in')); return; }
+    if (!revealObs) {
+      revealObs = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-in'); revealObs.unobserve(en.target); } });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    }
+    els.forEach((e, i) => { e.style.setProperty('--d', (i % 6) * 70 + 'ms'); revealObs.observe(e); });
+  };
+
+  /* ---------- Intro ---------- */
+  function runIntro() {
+    const intro = document.getElementById('intro');
+    let seen = false;
+    try { seen = !!sessionStorage.getItem('ha-intro-seen'); } catch (e) { }
+    if (seen || root.classList.contains('no-intro')) { intro.remove(); return; }
+    intro.setAttribute('aria-hidden', 'false');
+    intro.classList.add('is-on');
+    let done = false;
+    const end = () => {
+      if (done) return; done = true;
+      try { sessionStorage.setItem('ha-intro-seen', '1'); } catch (e) { }
+      intro.classList.add('is-out');
+      setTimeout(() => intro.remove(), 600);
+    };
+    intro.querySelector('.intro__skip').addEventListener('click', end);
+    document.addEventListener('keydown', function k(e) { if (e.key === 'Escape') { end(); document.removeEventListener('keydown', k); } });
+    setTimeout(end, reduce.matches ? 1100 : 1900);
+  }
+
+  /* ---------- Background particles ---------- */
+  function particles() {
+    const c = document.getElementById('sky');
+    const ctx = c.getContext && c.getContext('2d');
+    if (!ctx) return;
+    let w, h, dpr, pts = [], raf = null;
+    const count = () => Math.round(Math.min(90, (w * h) / 22000));
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.clientWidth; h = c.clientHeight;
+      c.width = w * dpr; c.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      pts = Array.from({ length: count() }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 1.4 + .3,
+        vx: (Math.random() - .5) * .12, vy: (Math.random() - .5) * .12 - .04,
+        p: Math.random() * Math.PI * 2,
+        hue: Math.random() < .7 ? 190 : (Math.random() < .6 ? 265 : 45)
+      }));
+    }
+    function draw(t) {
+      ctx.clearRect(0, 0, w, h);
+      const light = root.getAttribute('data-theme') === 'light';
+      for (const p of pts) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < -5) p.x = w + 5; if (p.x > w + 5) p.x = -5;
+        if (p.y < -5) p.y = h + 5; if (p.y > h + 5) p.y = -5;
+        const a = (Math.sin(t / 900 + p.p) + 1) / 2 * (light ? .35 : .75) + .1;
+        ctx.beginPath();
+        ctx.fillStyle = `hsla(${p.hue}, 90%, ${light ? 45 : 72}%, ${a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    size();
+    window.addEventListener('resize', () => { size(); if (reduce.matches) draw(0); });
+    if (reduce.matches) { draw(0); cancelAnimationFrame(raf); return; }
+    raf = requestAnimationFrame(draw);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(draw);
+    });
+  }
+
+  /* ---------- Contact ---------- */
+  function contact() {
+    const wa = document.getElementById('waLink');
+    if (CONFIG.whatsappUrl) { wa.href = CONFIG.whatsappUrl; wa.target = '_blank'; wa.rel = 'noopener'; wa.hidden = false; }
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-copy]');
+      if (b) copyText(b.dataset.copy);
+      if (e.target.closest('[data-action="lang"]')) setLang(App.lang === 'en' ? 'ar' : 'en');
+    });
+
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('formStatus');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email || '');
+      if (!d.name.trim() || !okEmail || !d.subject.trim() || !d.message.trim()) {
+        status.textContent = App.t('ct.f.invalid'); status.className = 'form__status is-err';
+        return;
+      }
+      const bodyText = `${d.message}\n\n— ${d.name} (${d.email})`;
+      const url = `mailto:${CONFIG.email}?subject=${encodeURIComponent(d.subject)}&body=${encodeURIComponent(bodyText)}`;
+      status.textContent = App.t('ct.f.ready'); status.className = 'form__status is-ok';
+      window.location.href = url;
+    });
+  }
+
+  /* ---------- CV zoom ---------- */
+  function cvZoom() {
+    const lb = document.getElementById('cvLightbox');
+    const btn = document.getElementById('cvZoom');
+    const open = () => { lb.hidden = false; document.body.classList.add('lock'); lb.querySelector('button').focus(); };
+    const close = () => { lb.hidden = true; document.body.classList.remove('lock'); btn.focus(); };
+    btn.addEventListener('click', open);
+    document.querySelector('.cv-page img').addEventListener('click', open);
+    lb.querySelector('button').addEventListener('click', close);
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+  }
+
+  /* ---------- Boot ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+  Theme.init();
+  Projects.init();
+  applyLang();
+  Nav.init();
+  contact();
+  cvZoom();
+  particles();
+  runIntro();
+  App.observeReveal();
+})();
+</script>
+</body>
+</html>
